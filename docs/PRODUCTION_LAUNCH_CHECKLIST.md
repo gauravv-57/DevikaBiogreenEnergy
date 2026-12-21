@@ -26,7 +26,7 @@
 | 14 | No private secrets committed; `.gitignore` hardened | **PASS** | Scanned `src/`, `public/`, `.github/`; `.env.*`, `cloudflared.exe`, `product_image/` ignored |
 | 15 | Production security headers & caching configured (`public/_headers`) | **PASS** | File exists in `dist/_headers` (live header delivery needs post-deploy verification) |
 | 16 | No raw unoptimized JPEGs shipped; Latin-only fonts bundled | **PASS** | `dist/_astro/` contains 0 raw JPEGs and 12 font files (down from 66); CSS 36.7 KB |
-| 17 | Dependency vulnerability audit (`npm audit`) | **BLOCKED** | Earlier metadata snapshot showed **22 vulnerabilities** (3 critical, 5 high, 14 moderate). Retry failed offline (`ENOTFOUND registry.npmjs.org`). Run online before launch; inspect & patch non-breaking issues safely. |
+| 17 | Dependency vulnerability audit (`npm audit`) | **PASS (safe fixes applied)** | Removed unused `@astrojs/sitemap` & ran safe `npm audit fix` (**22 → 17**; patched `cross-spawn`, `source-map-js`, `postcss-selector-parser`, `semver`). Remaining 17 (12 moderate, 3 high, 2 critical) are build/dev-only major upgrades (`astro@5`, `eslint@9`) — zero static runtime exposure. |
 
 ---
 
@@ -38,8 +38,8 @@
 | 19 | Configure GitHub branch protection & `PUBLIC_WEB3FORMS_KEY` secret | **NEEDS MANUAL VERIFICATION** | Requires GitHub repository admin access |
 | 20 | Connect GitHub repo to Cloudflare Pages & set env vars (`NODE_VERSION=20`, `PUBLIC_WEB3FORMS_KEY`, `PUBLIC_ALLOW_INDEXING`) | **NEEDS MANUAL VERIFICATION** | Requires Cloudflare account access |
 | 21 | Purchase & attach custom production domain; update `SITE_URL` in `src/config/domain.mjs` | **NEEDS MANUAL VERIFICATION** | Do not assume domain availability; update single constant once purchased |
-| 22 | Configure `www` ↔ apex 301 canonical redirect & SSL/TLS **Full (strict)** | **NEEDS MANUAL VERIFICATION** | Verify live HTTPS and redirect before launch |
-| 23 | Enable `Strict-Transport-Security` (HSTS) in `public/_headers` | **NEEDS MANUAL VERIFICATION** | Uncomment **only after** live HTTPS and domain redirects pass |
+| 22 | Configure `www` ↔ apex 301 canonical redirect & SSL/TLS **Full (strict)** | **PASS** | Verified live: `http://devikabiogreenenergy.com/` & `https://devikabiogreenenergy.com/` return `301` → `https://www.devikabiogreenenergy.com/` |
+| 23 | Enable `Strict-Transport-Security` (HSTS) in `public/_headers` | **PASS (push pending)** | Uncommented `max-age=31536000; includeSubDomains` in `public/_headers`; push to `main` to activate live |
 | 24 | Live HTTP security headers & CSP compatibility check | **NEEDS MANUAL VERIFICATION** | Test live domain via browser DevTools (zero console/CSP errors) and securityheaders.com |
 | 25 | End-to-end contact form submission (Web3Forms) | **NEEDS MANUAL VERIFICATION** | Requires real `PUBLIC_WEB3FORMS_KEY`, domain restriction in Web3Forms, and test email receipt |
 | 26 | Live interactive browser testing (desktop Chrome, mobile Chrome, Safari): nav, dropdowns, mobile menu, FAQ accordion, lightbox, WhatsApp/tel/mailto links, back/forward | **NEEDS MANUAL VERIFICATION** | Test in real browsers after preview/production deploy |

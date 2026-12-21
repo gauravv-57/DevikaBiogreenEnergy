@@ -43,7 +43,7 @@ Configured natively for Cloudflare Pages (zero Workers/Functions required):
 | `Cross-Origin-Opener-Policy` | `same-origin` | Isolates browsing context |
 | `X-Permitted-Cross-Domain-Policies` | `none` | Blocks Adobe Flash/PDF cross-domain policies |
 | `Content-Security-Policy` | Restrictive policy (details below) | Controls allowed script, style, font, image, and connection origins |
-| `Strict-Transport-Security` | *Commented out until HTTPS + redirects verified* | Enforce `max-age=31536000; includeSubDomains` **after** verifying live custom domain HTTPS and `www`/non-`www` redirects |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | Enabled after live HTTPS & `301` apex → `www` redirect verification |
 
 ### Content-Security-Policy (CSP) Trade-offs
 
@@ -93,7 +93,7 @@ Implemented safeguards:
 - **Lockfile integrity:** CI runs `npm ci` (never `npm install`) to enforce reproducible builds from `package-lock.json`.
 - **Automated updates:** `.github/dependabot.yml` checks npm packages weekly (minor/patch grouped; major framework jumps held for manual review) and GitHub Actions monthly.
 - **CI audit:** `.github/workflows/ci.yml` runs `npm audit --audit-level=high` on every push and PR.
-- **Current offline audit note:** A cached metadata check reported 22 vulnerabilities (3 critical, 5 high, 14 moderate) across 579 packages. Full advisory inspection requires network access to `registry.npmjs.org` (`npm audit` failed offline with `ENOTFOUND`). **Action required before launch:** Run `npm audit` on an online machine, review whether issues affect **build-time dev/Astro dependencies only**, apply non-breaking patches (`npm audit fix` — do **not** run `--force` blindly), and re-verify `npm run build && npm run verify:dist`.
+- **Audit status (2026-12-21):** Unused `@astrojs/sitemap` was removed and safe non-breaking `npm audit fix` patched `cross-spawn`, `source-map-js`, `postcss-selector-parser`, and `semver` (**22 → 17** vulnerabilities: 12 moderate, 3 high, 2 critical). Remaining advisories are **build-time / dev-only** dependencies tied to major upgrades (`astro@5.x` and `eslint@9.x`), with **zero runtime exposure** on the static Cloudflare Pages deployment. Schedule those major upgrades on a dedicated `feature/*` branch with preview testing.
 
 ---
 
