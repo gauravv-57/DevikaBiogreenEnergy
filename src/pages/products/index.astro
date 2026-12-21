@@ -1,0 +1,125 @@
+---
+// src/pages/products/index.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+
+const products = [
+  {
+    slug: 'pellets',
+    icon: '🪵',
+    name: 'Biomass Pellets',
+    tagline: '6 mm & 8 mm · Stoker & pellet burner systems',
+    desc: 'Uniform, high-density cylindrical pellets manufactured from agricultural and forestry residue. Consistent calorific value, low ash, controlled moisture — suited to automated feeding systems.',
+    specs: [
+      'Diameter: 6 mm or 8 mm',
+      'Length: 10–30 mm (typical)',
+      'Moisture: ≤12% (target — verify with lab report)',
+      'Ash content: subject to feedstock — confirm with certificate',
+    ],
+  },
+  {
+    slug: 'briquettes',
+    icon: '🧱',
+    name: 'Biomass Briquettes',
+    tagline: '90 mm · Fixed & chain grate boilers',
+    desc: 'Large-diameter densified briquettes for hand-fed or gravity-fed grate systems. High bulk density, slow burn rate, suitable for chain grate and fixed/stepped grate boilers.',
+    specs: [
+      'Diameter: 90 mm',
+      'Length: variable (cut or natural break)',
+      'GCV (as received): 4000 kcal/kg',
+      'Moisture: ≤12% (target — verify with lab report)',
+      'Ash content: subject to feedstock — confirm with certificate',
+    ],
+  },
+  {
+    slug: 'additives',
+    icon: '🔬',
+    name: 'Fuel Additives',
+    tagline: 'ThermoViq · BiomassAdd · CoalAdd · BrickAdd',
+    desc: 'Thermoactive catalysts formulated for biomass boilers, coal-fired systems and brick kilns to address slagging, clinker, fouling and unburnt carbon.',
+    specs: [
+      'Application: dry dosing or liquid spray',
+      'Target problems: slagging, clinker, fouling',
+      'Dosing rate: 500 g / MT (typical — assessed per installation)',
+      'Disclaimer: results vary; a site assessment is required before supply',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Products"
+  description="Biomass pellets (6 mm, 8 mm), briquettes (90 mm) and fuel additives from Devika Biogreen Energy — spec-matched to your boiler and grate type."
+>
+  <section class="bg-primary py-20" aria-labelledby="products-page-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="flex justify-center"><Breadcrumbs items={[{ label: 'Products' }]} /></div>
+      <p class="section-label mb-3">Our Products</p>
+      <div class="gold-rule mx-auto mb-6"></div>
+      <h1
+        id="products-page-heading"
+        class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4"
+      >
+        Engineered Biomass Fuel Products
+      </h1>
+      <p class="text-cream/60 text-lg max-w-2xl mx-auto">
+        Every product is selected and spec-matched to your boiler configuration. We don't ship
+        before we understand your grate.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          products.map((p, i) => (
+            <a
+              href={`/products/${p.slug}`}
+              class="card group hover:border-accent/50 hover:-translate-y-1 transition-all duration-300 flex flex-col reveal"
+              style={`animation-delay:${i * 0.1}s`}
+            >
+              <div class="text-4xl mb-4" aria-hidden="true">
+                {p.icon}
+              </div>
+              <div class="gold-rule mb-3 group-hover:w-20 transition-all duration-300" />
+              <h2 class="text-xl font-serif font-semibold text-primary-900 mb-1">{p.name}</h2>
+              <p class="text-accent text-xs font-medium mb-3">{p.tagline}</p>
+              <p class="text-dark/60 text-sm leading-relaxed flex-1">{p.desc}</p>
+              <div class="mt-4 flex items-center gap-1 text-accent text-sm font-semibold">
+                View specs
+                <svg
+                  class="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M1 8a.5.5 0 01.5-.5h11.793l-3.147-3.146a.5.5 0 01.708-.708l4 4a.5.5 0 010 .708l-4 4a.5.5 0 01-.708-.708L13.293 8.5H1.5A.5.5 0 011 8z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="mt-12 card bg-primary-900 text-cream reveal">
+        <h3 class="font-serif font-semibold text-xl mb-2 text-cream">
+          ⚠️ A note on specifications
+        </h3>
+        <p class="text-cream/70 text-sm leading-relaxed">
+          All calorific value, moisture and ash figures are indicative and depend on feedstock
+          batch. We provide lab test certificates with each consignment. Do not rely on published
+          numbers alone for boiler design or procurement specifications. Request a sample and
+          certificate before placing bulk orders.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

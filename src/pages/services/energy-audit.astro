@@ -1,0 +1,125 @@
+---
+// src/pages/services/energy-audit.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Industrial Boiler Energy Audit',
+  description:
+    'Certified energy audits for boilers and thermic fluid heaters conducted by a BEE-certified Energy Auditor and BOE-licenced engineer.',
+  provider: { '@id': `${SITE.url}/#organization` },
+  areaServed: SITE.areaServed.map((name) => ({ '@type': 'State', name })),
+  serviceType: 'Industrial Energy Audit',
+  url: `${SITE.url}/services/energy-audit/`,
+};
+---
+
+<BaseLayout
+  title="Boiler Energy Audit Services"
+  description="Certified energy audit for industrial boilers and thermic fluid heaters. Conducted by a government-certified Energy Auditor and BOE. Jalgaon, Maharashtra."
+  schema={serviceSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="audit-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ label: 'Services', href: '/services' }, { label: 'Energy Audits' }]} />
+      <div class="gold-rule mb-6"></div>
+      <h1 id="audit-heading" class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4">
+        Energy Audits
+      </h1>
+      <p class="text-cream/60 text-lg">Conducted by a certified Energy Auditor & BOE</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+          Who conducts the audit?
+        </h2>
+        <p class="text-dark/70 text-sm leading-relaxed">
+          All energy audits are led by <strong>Subhash Jadhav</strong>, a government-certified
+          Energy Auditor under the Bureau of Energy Efficiency (BEE) and a Boiler Operation Engineer
+          (BOE) licenced under the Indian Boilers Act. This dual certification means your audit
+          covers both thermal efficiency and regulatory compliance dimensions.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+          What the audit covers
+        </h2>
+        <ol class="space-y-4">
+          {
+            [
+              {
+                title: 'Flue gas analysis',
+                desc: 'O₂, CO₂, CO and NOₓ measurements. Exit temperature. Excess air calculation.',
+              },
+              {
+                title: 'Thermal efficiency (direct & indirect method)',
+                desc: 'Stack losses, radiation & convection losses, blow-down losses, unburnt fuel estimation.',
+              },
+              {
+                title: 'Steam distribution survey',
+                desc: 'Steam trap survey, condensate return measurement, pipe insulation assessment.',
+              },
+              {
+                title: 'Water treatment review',
+                desc: 'Feed water quality, TDS monitoring, blow-down frequency and heat recovery.',
+              },
+              {
+                title: 'Fuel measurement and sampling',
+                desc: 'Actual calorific value of the fuel being burned — a common blind spot for plants using biomass.',
+              },
+              {
+                title: 'Recommendations and payback',
+                desc: 'Prioritised improvement actions with estimated energy savings and simple payback periods.',
+              },
+            ].map((item, i) => (
+              <li class="flex gap-4">
+                <div class="w-7 h-7 rounded-full bg-accent text-primary-900 flex items-center justify-center flex-shrink-0 font-bold text-xs">
+                  {i + 1}
+                </div>
+                <div>
+                  <h3 class="font-semibold text-primary-900 text-sm mb-0.5">{item.title}</h3>
+                  <p class="text-dark/60 text-sm">{item.desc}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">Deliverables</h2>
+        <ul class="space-y-2 text-sm text-dark/70">
+          {
+            [
+              'Written audit report with methodology and findings',
+              'Efficiency calculation worksheets',
+              'Prioritised recommendation list with estimated savings',
+              'Suitable for insurance, compliance or internal ESG reporting',
+            ].map((d) => (
+              <li class="flex gap-2">
+                <span class="text-accent">→</span>
+                {d}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Book a Boiler Energy Audit"
+    subheading="Contact us with your boiler make, capacity and location."
+    primaryLabel="Book an Audit"
+    primaryHref="/contact?product=audit"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

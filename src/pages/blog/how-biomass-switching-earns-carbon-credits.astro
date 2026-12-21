@@ -1,0 +1,194 @@
+---
+// src/pages/blog/how-biomass-switching-earns-carbon-credits.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: 'How Switching to Biomass Can Earn Carbon Credits',
+  description:
+    'An industrial plant switching from coal to certified biomass can generate tradeable carbon credits. Here is how the process works — and what the caveats are.',
+  author: { '@type': 'Person', name: 'Subhash Jadhav' },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: { '@type': 'ImageObject', url: `${SITE.url}/favicon.svg` },
+  },
+  image: `${SITE.url}/og-image.jpg`,
+  datePublished: '2025-03-20',
+  dateModified: '2025-03-20',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${SITE.url}/blog/how-biomass-switching-earns-carbon-credits/`,
+  },
+};
+---
+
+<BaseLayout
+  title="Biomass Switching & Carbon Credits"
+  description="An industrial plant switching from coal to certified biomass can generate tradeable carbon credits. Here is how the process works — and what the caveats are."
+  ogType="article"
+  schema={articleSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="article-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: 'Carbon Credits Guide' }]} />
+      <p class="section-label mb-3">Carbon Credits · 7 min read</p>
+      <div class="gold-rule mb-6"></div>
+      <h1
+        id="article-heading"
+        class="text-3xl sm:text-4xl font-serif font-bold text-cream mb-4 text-balance"
+      >
+        How Switching to Biomass Can Earn Carbon Credits
+      </h1>
+      <p class="text-cream/50 text-sm">By Subhash Jadhav · 20 March 2025</p>
+    </div>
+  </section>
+
+  <article class="py-16 bg-cream">
+    <div
+      class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-dark/75 text-[0.95rem] leading-relaxed"
+    >
+      <p>
+        Most plant managers know that switching from coal to biomass reduces emissions. Fewer know
+        that under certain conditions, those reduced emissions can be quantified, verified and sold
+        as carbon credits — creating a second revenue stream from the same fuel switch.
+      </p>
+      <p>
+        This article explains how the process works, who is likely eligible and — importantly — what
+        the caveats are. Carbon credit revenue is real for qualifying projects, but it is not
+        guaranteed and should never be the primary justification for a fuel switch.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        The basic logic: baseline minus actual emissions
+      </h2>
+      <p>
+        Carbon credits work on a simple principle: if your plant would have emitted X tonnes of CO₂
+        by burning coal, and you instead burned certified sustainable biomass that emits Y tonnes
+        (on a lifecycle basis), the difference (X − Y) is your emission reduction. Each tonne of
+        that reduction, once verified by an accredited third party, becomes one carbon credit.
+      </p>
+      <p>
+        The "lifecycle basis" part matters. Biomass is only considered low-carbon if it meets the
+        sustainability criteria of the registry standard being used — typically around
+        chain-of-custody certification, land-use change rules and supply chain traceability.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        Step 1: Feasibility — is your project viable?
+      </h2>
+      <p>
+        Not every biomass fuel switch produces enough annual credits to make the project
+        registration cost worthwhile. As a rough guide, most consultants consider a minimum of
+        around 5,000–10,000 tCO₂e per year as a practical floor for voluntary market projects,
+        though smaller projects can work under some domestic frameworks.
+      </p>
+      <p>
+        Inputs that determine your potential: boiler capacity (in steam TPH), annual operating
+        hours, current fuel (coal, furnace oil, LDO), and the emission factor of the replacement
+        biomass. We run a no-commitment feasibility estimate before any documentation begins.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        Step 2: Choosing a registry standard
+      </h2>
+      <div class="space-y-4 my-6">
+        {
+          [
+            {
+              name: 'Verra (VCS)',
+              desc: 'The most widely used voluntary standard globally. Has established methodologies for biomass fuel switching in industrial boilers. Credits are called VCUs and trade on the voluntary market.',
+            },
+            {
+              name: 'Gold Standard',
+              desc: 'More rigorous social and environmental co-benefit requirements. Commands a premium price. Suitable for projects with strong community or development benefits.',
+            },
+            {
+              name: 'Indian Carbon Credit Mechanism (ICCM)',
+              desc: "India's domestic framework, established under the Energy Conservation (Amendment) Act 2022. Rules and methodologies are still being developed as of 2025. We monitor BEE and MoEFCC notifications on this.",
+            },
+          ].map((s) => (
+            <div class="card border-l-4 border-l-accent">
+              <h3 class="font-semibold text-primary-900 mb-1">{s.name}</h3>
+              <p class="text-sm text-dark/70">{s.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        Steps 3–6: Baseline, monitoring, verification, registration
+      </h2>
+      <p>
+        Once you choose a standard, the project follows a defined methodology: establish a baseline
+        (documented fossil fuel consumption before switching), implement monitoring protocols (fuel
+        metering, consumption logs, biomass chain-of-custody records), commission a third-party
+        verification audit, then register with the chosen registry for credit issuance.
+      </p>
+      <p>
+        This process typically takes 12–24 months for the first credit issuance. Subsequent vintages
+        are faster once the monitoring system is running.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        The caveats you must understand
+      </h2>
+      <div class="card bg-amber-50 border-amber-200 my-6">
+        <h3 class="font-semibold text-amber-900 mb-2">
+          ⚠️ Read this before making any financial projections
+        </h3>
+        <ul class="space-y-2 text-sm text-amber-800">
+          {
+            [
+              'Carbon credit prices are volatile. Voluntary market prices have ranged from under USD 5 to over USD 50 per tCO₂e in recent years.',
+              'Registry eligibility rules change. Methodologies are periodically updated or tightened.',
+              'Biomass sustainability criteria must be met. If your supply chain cannot demonstrate this, credits will not be issued.',
+              'ICCM rules in India are still evolving. Do not base business cases on ICCM credit revenue until the framework is fully notified.',
+              'Project registration and verification have costs. Factor these in before calculating net revenue.',
+            ].map((c) => (
+              <li class="flex gap-2">
+                <span>→</span>
+                {c}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">Where to start</h2>
+      <p>
+        If you are switching to biomass anyway, and your plant operates at meaningful scale
+        (typically above 1 TPH of steam capacity with significant annual operating hours), a
+        feasibility review is worth doing. The cost is low; the information it gives you is valuable
+        regardless of whether you proceed.
+      </p>
+      <p>
+        We run no-commitment feasibility reviews as part of our overall fuel assessment service.
+        Contact us with your boiler make, capacity, current fuel type and approximate annual
+        operating hours.
+      </p>
+
+      <div class="card bg-primary-900 text-cream mt-10">
+        <h3 class="font-serif font-semibold text-cream mb-2">Disclaimer</h3>
+        <p class="text-cream/70 text-sm">
+          This article is for general information only and does not constitute financial or
+          regulatory advice. Carbon credit eligibility, methodologies and market prices change
+          frequently. Always verify current registry requirements and consult a qualified advisor
+          before committing to a carbon credit project.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <CTABand
+    heading="Interested in Carbon Credits?"
+    subheading="We run a free feasibility review — no commitment at this stage."
+    primaryLabel="Request Feasibility Review"
+    primaryHref="/contact?product=carbon-credits"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

@@ -1,0 +1,10 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+product_image/
+cloudflared.exe
+docs/
+README.md
+public/_headers
+public/_redirects

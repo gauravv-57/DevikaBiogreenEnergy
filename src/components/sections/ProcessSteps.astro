@@ -1,0 +1,68 @@
+﻿---
+// src/components/sections/ProcessSteps.astro
+const steps = [
+  {
+    number: '01',
+    title: 'Assess',
+    desc: 'We visit your site, review your boiler specs, grate type, existing fuel and steam demand.',
+  },
+  {
+    number: '02',
+    title: 'Match Fuel',
+    desc: 'We select and spec the right pellet or briquette grade — or a combination — for your grate.',
+  },
+  {
+    number: '03',
+    title: 'Supply',
+    desc: 'Consistent quality, regular delivery schedule, with lab test certificates on request.',
+  },
+  {
+    number: '04',
+    title: 'Monitor',
+    desc: 'Post-switch combustion checks. We measure and optimise air-fuel ratio, flue gas and efficiency.',
+  },
+  {
+    number: '05',
+    title: 'Monetise Carbon',
+    desc: 'For eligible customers, we initiate the carbon credit feasibility study and registration process.',
+  },
+];
+---
+
+<section class="py-20 bg-cream" aria-labelledby="process-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Our Process</p>
+      <div class="gold-rule mx-auto mb-4"></div>
+      <h2 id="process-heading" class="text-3xl sm:text-4xl font-serif font-bold text-primary-900">
+        From First Call to Carbon Credits
+      </h2>
+    </div>
+
+    <div class="relative">
+      <!-- Connector line -->
+      <div
+        class="absolute top-8 left-[5%] right-[5%] h-px bg-accent/20 hidden lg:block"
+        aria-hidden="true"
+      >
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        {
+          steps.map((step, i) => (
+            <div
+              class="relative flex flex-col items-center text-center reveal"
+              style={`animation-delay:${i * 0.1}s`}
+            >
+              <div class="w-16 h-16 rounded-full bg-primary border-2 border-accent flex items-center justify-center mb-4 z-10">
+                <span class="text-accent font-serif font-bold text-lg">{step.number}</span>
+              </div>
+              <h3 class="font-serif font-semibold text-primary-900 text-lg mb-2">{step.title}</h3>
+              <p class="text-dark/60 text-sm leading-relaxed">{step.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

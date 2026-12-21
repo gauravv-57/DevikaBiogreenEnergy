@@ -1,0 +1,216 @@
+---
+// src/pages/blog/pellets-vs-briquettes.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: 'Pellets vs Briquettes: Which Suits Your Boiler?',
+  description:
+    'Both are biomass, but pellets and briquettes behave very differently in a furnace. The right choice depends on your grate design, feeding system and steam demand.',
+  author: { '@type': 'Person', name: 'Khushal Jadhav' },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: { '@type': 'ImageObject', url: `${SITE.url}/favicon.svg` },
+  },
+  image: `${SITE.url}/og-image.jpg`,
+  datePublished: '2025-02-14',
+  dateModified: '2025-02-14',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${SITE.url}/blog/pellets-vs-briquettes/`,
+  },
+};
+---
+
+<BaseLayout
+  title="Pellets vs Briquettes for Boilers"
+  description="Both are biomass, but pellets and briquettes behave very differently in a furnace. The right choice depends on your grate design, feeding system and steam demand."
+  ogType="article"
+  schema={articleSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="article-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: 'Pellets vs Briquettes' }]} />
+      <p class="section-label mb-3">Fuel Selection · 8 min read</p>
+      <div class="gold-rule mb-6"></div>
+      <h1
+        id="article-heading"
+        class="text-3xl sm:text-4xl font-serif font-bold text-cream mb-4 text-balance"
+      >
+        Pellets vs Briquettes: Which Suits Your Boiler?
+      </h1>
+      <p class="text-cream/50 text-sm">By Khushal Jadhav · 14 February 2025</p>
+    </div>
+  </section>
+
+  <article class="py-16 bg-cream">
+    <div
+      class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-dark/75 text-[0.95rem] leading-relaxed"
+    >
+      <p>
+        When plant managers first enquire about biomass fuel, the question is almost always "pellets
+        or briquettes?" Both are made from compressed agricultural or forestry residue, both offer
+        lower sulphur than coal and lower carbon intensity than fossil fuels — but in the boiler
+        room, they are very different fuels.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        The fundamental difference: size and feeding
+      </h2>
+      <p>
+        Pellets are small-diameter cylinders — 6 mm or 8 mm — roughly the size of a pencil eraser.
+        Briquettes are large-diameter cylinders — 70 mm or 90 mm — about the width of a teacup. That
+        size difference determines everything about how they behave in a furnace.
+      </p>
+
+      <!-- Comparison table -->
+      <div class="overflow-x-auto my-8 card p-0">
+        <table class="w-full text-sm" role="table">
+          <thead>
+            <tr class="bg-primary-900">
+              <th scope="col" class="text-left px-5 py-3 text-cream/60 font-medium">Factor</th>
+              <th scope="col" class="text-center px-5 py-3 text-cream/80 font-semibold"
+                >Pellets (6–8 mm)</th
+              >
+              <th scope="col" class="text-center px-5 py-3 text-cream/80 font-semibold"
+                >Briquettes (70–90 mm)</th
+              >
+            </tr>
+          </thead>
+          <tbody>
+            {
+              [
+                [
+                  'Feed system',
+                  'Automated (auger, pneumatic, stoker)',
+                  'Manual or gravity-fed chute',
+                ],
+                [
+                  'Grate type',
+                  'Stoker / pellet burner / chain grate',
+                  'Fixed, stepped or chain grate',
+                ],
+                ['Burn rate', 'Fast, responsive to load swings', 'Slower, more stable bed'],
+                ['Storage', 'Free-flowing, easy to silo', 'Bulk bag or open stockyard'],
+                ['Labour requirement', 'Low (automated feed)', 'Higher (manual loading)'],
+                [
+                  'Moisture sensitivity',
+                  'Higher (pellets absorb moisture, swell)',
+                  'More tolerant of brief outdoor storage',
+                ],
+                ['Typical minimum order', 'Enquire per batch', 'Enquire per batch'],
+              ].map(([factor, pellets, briquettes], i) => (
+                <tr class={i % 2 === 0 ? 'bg-cream-dark' : 'bg-cream'}>
+                  <td class="px-5 py-3 text-dark/80 font-medium border-b border-cream-dark">
+                    {factor}
+                  </td>
+                  <td class="px-5 py-3 text-center text-dark/60 border-b border-cream-dark">
+                    {pellets}
+                  </td>
+                  <td class="px-5 py-3 text-center text-dark/60 border-b border-cream-dark">
+                    {briquettes}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        When to choose pellets
+      </h2>
+      <p>Choose pellets if:</p>
+      <ul class="space-y-2 mt-2">
+        {
+          [
+            'You have a stoker-fired or pellet burner system with automated fuel feeding',
+            'You want precise load control and fast response to steam demand changes',
+            'You have covered, dry storage for a silo or bag store',
+            'You are running a chain grate where the grate spacing suits 6–8 mm material',
+          ].map((i) => (
+            <li class="flex items-start gap-2 text-sm">
+              <svg
+                class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              {i}
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        When to choose briquettes
+      </h2>
+      <p>Choose briquettes if:</p>
+      <ul class="space-y-2 mt-2">
+        {
+          [
+            'Your boiler has a fixed or stepped grate designed for larger lumps',
+            'Fuel loading is manual — briquettes are easier to handle than loose biomass',
+            'You want a slower, more stable burn with lower stoking frequency',
+            'Your storage is partly outdoors (briquettes tolerate brief moisture exposure better than pellets)',
+          ].map((i) => (
+            <li class="flex items-start gap-2 text-sm">
+              <svg
+                class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              {i}
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        What about a combination?
+      </h2>
+      <p>
+        Some plants run a chain grate where the front zone handles large briquettes placed manually
+        for ignition and bed establishment, while the rear zones are fed automatically with pellets
+        to maintain a consistent burn. This hybrid approach requires careful air zoning but can work
+        well on certain boiler designs. We assess feasibility on a case-by-case basis.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        The question no one asks but should
+      </h2>
+      <p>
+        Before choosing between pellets and briquettes, ask your supplier: <em
+          >"Can you show me the ash chemistry certificate for this batch?"</em
+        > Ash fusion temperature is more important than pellet vs briquette format when it comes to preventing
+        clinker and slagging on your particular grate. A well-spec'd briquette will outperform a poorly-spec'd
+        pellet every time.
+      </p>
+    </div>
+  </article>
+
+  <CTABand
+    heading="Not Sure Which to Choose?"
+    subheading="We look at your boiler drawings and feeding system before making a recommendation."
+    primaryLabel="Ask Our Engineer"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

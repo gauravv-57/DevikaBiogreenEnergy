@@ -1,0 +1,280 @@
+---
+// src/components/layout/Header.astro
+import { NAV_LINKS } from '../../data/navigation';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+const isExact = (href: string) =>
+  currentPath === href || currentPath === `${href}/` || `${currentPath}/` === href;
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 bg-primary/95 backdrop-blur border-b border-accent/20 transition-all duration-300"
+>
+  <!-- Gold accent line at very top -->
+  <div class="h-0.5 bg-gradient-to-r from-accent/0 via-accent to-accent/0"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+      <!-- Logo / Brand -->
+      <a href="/" class="flex items-center gap-3 group" aria-label="Devika Biogreen Energy – Home">
+        <div
+          class="w-10 h-10 rounded bg-accent flex items-center justify-center flex-shrink-0 group-hover:bg-accent-dark transition-colors"
+        >
+          <svg viewBox="0 0 40 40" fill="none" class="w-7 h-7" aria-hidden="true">
+            <path
+              d="M20 4C14 10 8 16 10 26c2 8 8 12 10 10 2-2-2-8 0-12 4-8 14-8 14-14C34 4 26 2 20 4z"
+              fill="#14261C"></path>
+            <path
+              d="M20 36c0 0-6-4-6-12 0-4 2-8 6-10"
+              stroke="#C9973F"
+              stroke-width="1.5"
+              stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-cream font-serif font-semibold text-base lg:text-lg leading-none">
+            Devika <span class="text-accent">Biogreen</span> Energy
+          </span>
+          <span class="hidden sm:block text-cream/70 text-xs leading-tight">
+            Engineered Biomass Fuel
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
+        {
+          NAV_LINKS.map((link, idx) => (
+            <div class="relative group nav-dropdown">
+              {link.children ? (
+                <>
+                  <button
+                    type="button"
+                    class={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded transition-colors nav-dropdown-trigger
+                    ${isActive(link.href) ? 'text-accent' : 'text-cream/85 hover:text-cream'}`}
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    aria-controls={`nav-submenu-${idx}`}
+                  >
+                    {link.label}
+                    <svg
+                      class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  </button>
+                  <div
+                    id={`nav-submenu-${idx}`}
+                    class="nav-dropdown-panel absolute left-0 top-full pt-1 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50"
+                  >
+                    <div class="bg-primary-900 border border-accent/25 rounded-lg shadow-xl overflow-hidden">
+                      <a
+                        href={link.href}
+                        aria-current={isExact(link.href) ? 'page' : undefined}
+                        class="block px-4 py-2.5 text-sm font-semibold text-accent border-b border-accent/15 hover:bg-primary-800 transition-colors"
+                      >
+                        All {link.label}
+                      </a>
+                      {link.children.map((child) => (
+                        <a
+                          href={child.href}
+                          aria-current={isExact(child.href) ? 'page' : undefined}
+                          class={`block px-4 py-2.5 text-sm transition-colors hover:bg-primary-800
+                          ${isExact(child.href) ? 'text-accent bg-primary-800/60' : 'text-cream/85 hover:text-cream'}`}
+                        >
+                          {child.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <a
+                  href={link.href}
+                  aria-current={isExact(link.href) ? 'page' : undefined}
+                  class={`block px-3 py-2 text-sm font-medium rounded transition-colors
+                  ${isActive(link.href) ? 'text-accent' : 'text-cream/85 hover:text-cream'}`}
+                >
+                  {link.label}
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </nav>
+
+      <!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="/contact"
+          class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 bg-accent text-primary-900 text-sm font-semibold rounded hover:bg-accent-dark transition-colors whitespace-nowrap"
+          id="header-cta"
+        >
+          Free Assessment
+        </a>
+
+        <!-- Mobile hamburger -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="lg:hidden p-2 text-cream"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg
+            id="hamburger-icon"
+            class="w-6 h-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg
+            id="close-icon"
+            class="w-6 h-6 hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav
+    id="mobile-menu"
+    class="lg:hidden hidden bg-primary-900 border-t border-accent/20"
+    aria-label="Mobile navigation"
+  >
+    <div class="max-w-7xl mx-auto px-4 py-4 space-y-1">
+      {
+        NAV_LINKS.map((link) => (
+          <div>
+            <a
+              href={link.href}
+              aria-current={isExact(link.href) ? 'page' : undefined}
+              class={`block px-3 py-2.5 text-sm font-medium rounded transition-colors
+              ${isActive(link.href) ? 'text-accent bg-primary-800' : 'text-cream/85 hover:text-cream hover:bg-primary-800'}`}
+            >
+              {link.label}
+            </a>
+            {link.children && (
+              <div class="ml-4 mt-1 space-y-1">
+                {link.children.map((child) => (
+                  <a
+                    href={child.href}
+                    aria-current={isExact(child.href) ? 'page' : undefined}
+                    class={`block px-3 py-2 text-sm rounded transition-colors hover:bg-primary-800
+                    ${isExact(child.href) ? 'text-accent' : 'text-cream/75 hover:text-cream'}`}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        ))
+      }
+      <a
+        href="/contact"
+        class="block w-full text-center mt-4 px-4 py-3 bg-accent text-primary-900 font-semibold rounded"
+      >
+        Get a Free Fuel &amp; Combustion Assessment
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+  const header = document.getElementById('site-header');
+
+  function setMobileMenu(open: boolean) {
+    if (!btn || !menu) return;
+    menu.classList.toggle('hidden', !open);
+    hamburger?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  btn?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
+    setMobileMenu(!isOpen);
+  });
+
+  // Desktop dropdown keyboard/aria state sync
+  const dropdowns = document.querySelectorAll<HTMLElement>('.nav-dropdown');
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector<HTMLButtonElement>('.nav-dropdown-trigger');
+    const panel = dd.querySelector<HTMLElement>('.nav-dropdown-panel');
+    if (!trigger || !panel) return;
+
+    const setExpanded = (expanded: boolean) => {
+      trigger.setAttribute('aria-expanded', String(expanded));
+      panel.classList.toggle('opacity-100', expanded);
+      panel.classList.toggle('visible', expanded);
+    };
+
+    dd.addEventListener('mouseenter', () => trigger.setAttribute('aria-expanded', 'true'));
+    dd.addEventListener('mouseleave', () => trigger.setAttribute('aria-expanded', 'false'));
+    dd.addEventListener('focusin', () => trigger.setAttribute('aria-expanded', 'true'));
+    dd.addEventListener('focusout', (e) => {
+      if (!dd.contains(e.relatedTarget as Node | null)) {
+        setExpanded(false);
+      }
+    });
+
+    trigger.addEventListener('click', () => {
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      setExpanded(!expanded);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (menu && !menu.classList.contains('hidden')) {
+        setMobileMenu(false);
+        btn?.focus();
+      }
+      dropdowns.forEach((dd) => {
+        const trigger = dd.querySelector<HTMLButtonElement>('.nav-dropdown-trigger');
+        const panel = dd.querySelector<HTMLElement>('.nav-dropdown-panel');
+        if (dd.contains(document.activeElement)) {
+          trigger?.focus();
+        }
+        trigger?.setAttribute('aria-expanded', 'false');
+        panel?.classList.remove('opacity-100', 'visible');
+      });
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (
+      header &&
+      !header.contains(e.target as Node) &&
+      menu &&
+      !menu.classList.contains('hidden')
+    ) {
+      setMobileMenu(false);
+    }
+  });
+</script>

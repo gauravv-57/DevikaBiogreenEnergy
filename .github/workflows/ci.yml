@@ -1,0 +1,58 @@
+name: CI Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Typecheck, Lint, Format, Audit & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (pinned LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Format check (Prettier)
+        run: npm run format:check
+
+      - name: Dependency security audit (report)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Production build (Astro SSG)
+        run: npm run build
+        env:
+          PUBLIC_WEB3FORMS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
+          PUBLIC_ALLOW_INDEXING: 'true'
+
+      - name: Verify production build output (routes, sitemap, links, SEO, JSON-LD, headers)
+        run: npm run verify:dist
+
+  # Note: Production & preview deployments are handled natively by Cloudflare Pages
+  # via its GitHub integration (single deployment mechanism — no duplicate deploy job).

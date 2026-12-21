@@ -1,0 +1,47 @@
+# Cloudflare Pages HTTP Security Headers & Caching Policy
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+# Note: Static Astro SSG site (no Workers/Functions). Nonce-based CSP requires dynamic edge execution,
+# so script-src allows 'self' 'unsafe-inline' for Astro's tiny inline scripts and JSON-LD blocks.
+# Zero untrusted user HTML sinks exist anywhere in this codebase.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  # IMPORTANT: Enable HSTS ONLY after HTTPS and www/non-www canonical redirects are verified live on the custom domain!
+  # Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Immutable caching for content-hashed Astro assets (JS, CSS, WebP, WOFF2)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Short cache for HTML pages so deployments reflect promptly
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Icons and social preview image
+/favicon.svg
+  Cache-Control: public, max-age=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+/og-image.jpg
+  Cache-Control: public, max-age=86400
+
+# Search engine discovery files
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap-index.xml
+  Cache-Control: public, max-age=3600
+
+/sitemap-0.xml
+  Cache-Control: public, max-age=3600

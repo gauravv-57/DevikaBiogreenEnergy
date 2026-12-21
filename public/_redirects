@@ -1,0 +1,11 @@
+# Cloudflare Pages Path Redirects
+# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# NOTE: For www <-> non-www canonical domain redirection (e.g. www.devikabiogreenenergy.com -> https://devikabiogreenenergy.com),
+# configure a Cloudflare Redirect Rule (Dashboard -> Rules -> Redirect Rules) on the zone.
+# Path-level convenience redirects below:
+
+/home / 301
+/privacy /privacy-policy 301
+/terms-of-use /terms 301
+/terms-and-conditions /terms 301

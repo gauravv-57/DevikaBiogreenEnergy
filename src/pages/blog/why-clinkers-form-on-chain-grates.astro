@@ -1,0 +1,185 @@
+---
+// src/pages/blog/why-clinkers-form-on-chain-grates.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: 'Why Clinkers Form on Chain Grates — and How to Prevent Them',
+  description:
+    'Clinker formation is the most common complaint from chain grate boiler operators switching to biomass. We explain the mechanism and the practical fixes.',
+  author: { '@type': 'Person', name: 'Subhash Jadhav' },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: { '@type': 'ImageObject', url: `${SITE.url}/favicon.svg` },
+  },
+  image: `${SITE.url}/og-image.jpg`,
+  datePublished: '2025-01-10',
+  dateModified: '2025-01-10',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${SITE.url}/blog/why-clinkers-form-on-chain-grates/`,
+  },
+};
+---
+
+<BaseLayout
+  title="Why Clinkers Form on Chain Grates"
+  description="Clinker formation is the most common complaint from chain grate boiler operators switching to biomass. We explain the mechanism and the practical fixes."
+  ogType="article"
+  schema={articleSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="article-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: 'Chain Grate Clinkers' }]} />
+      <p class="section-label mb-3">Combustion Engineering · 6 min read</p>
+      <div class="gold-rule mb-6"></div>
+      <h1
+        id="article-heading"
+        class="text-3xl sm:text-4xl font-serif font-bold text-cream mb-4 text-balance"
+      >
+        Why Clinkers Form on Chain Grates — and How to Prevent Them
+      </h1>
+      <p class="text-cream/50 text-sm">By Subhash Jadhav · 10 January 2025</p>
+    </div>
+  </section>
+
+  <article class="py-16 bg-cream">
+    <div
+      class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-dark/75 text-[0.95rem] leading-relaxed"
+    >
+      <p>
+        Clinker is the enemy of the chain grate operator. Those hard, fused masses of ash that jam
+        grate bars, obstruct airflow and cause uneven burn — they are the single most common
+        complaint we hear from plant managers who have just switched from coal to biomass pellets or
+        briquettes.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        What is clinker, exactly?
+      </h2>
+      <p>
+        Clinker forms when the ash minerals in your fuel reach their initial deformation temperature
+        (IDT) or fusion temperature (FT) and begin to melt. On a chain grate, where the fuel bed
+        moves slowly across the grate surface and ash falls through the bars at the far end, a
+        partially melted ash will stick to adjacent pieces and bond to the grate bars themselves.
+      </p>
+      <p>
+        The result is a growing mass that reduces the effective grate area for air admission, forces
+        more fuel to burn on a shorter section of the grate, and eventually jams the grate drive
+        mechanism.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        Why does it happen more with some biomass fuels?
+      </h2>
+      <p>
+        The key factor is ash chemistry, specifically the silica (SiO₂), potassium (K₂O) and
+        chlorine (Cl) content of the fuel. Biomass fuels — especially agricultural residues like
+        rice husk, sugarcane bagasse and wheat straw — can have very different ash mineral profiles
+        compared to coal.
+      </p>
+      <p>
+        Potassium and chlorine in particular dramatically lower the ash fusion temperature. A fuel
+        that looks perfectly acceptable on calorific value can clinker aggressively if its ash
+        contains significant alkali compounds.
+      </p>
+
+      <div class="card border-l-4 border-l-rust my-8">
+        <p class="text-sm font-semibold text-rust mb-1">Common culprits</p>
+        <ul class="space-y-1 text-sm text-dark/70">
+          <li>→ Rice husk ash — high silica, can fuse at relatively low temperatures</li>
+          <li>→ Sugarcane bagasse — variable potassium depending on harvest and washing</li>
+          <li>→ Mixed feedstock pellets — inconsistent ash chemistry batch to batch</li>
+          <li>→ High-alkali agricultural straw — chlorine accelerates slagging</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        The role of excess air and bed temperature
+      </h2>
+      <p>
+        Even a fuel with moderate ash fusion temperature will clinker if the grate runs too hot.
+        Insufficient excess air, a thick fuel bed or a partially blocked air-under-grate zone all
+        raise localised bed temperatures above safe limits.
+      </p>
+      <p>
+        Chain grate operators sometimes reduce the grate speed to get more heat from each charge,
+        inadvertently creating a thicker, hotter bed that accelerates clinker formation. The correct
+        approach is to tune air supply first, then grate speed.
+      </p>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">
+        Practical prevention steps
+      </h2>
+      <ol class="space-y-4 list-none">
+        {
+          [
+            [
+              'Get an ash analysis before switching fuel',
+              'Ask your supplier for ash chemistry data — IDT, FT, SiO₂, K₂O, Cl content. If they cannot provide this, treat the fuel as a risk.',
+            ],
+            [
+              'Match fuel grade to your grate zone temperatures',
+              'A reputable biomass supplier will spec their fuel against your furnace conditions. Calorific value alone is not enough.',
+            ],
+            [
+              'Tune air distribution across the grate zones',
+              'Ensure each air-under-grate compartment is independently controllable. Uneven air distribution is a major clinker driver.',
+            ],
+            [
+              'Control grate speed correctly',
+              'Faster grate speed thins the bed and reduces peak temperatures. Counter-intuitively, this often gives better efficiency than a slow, thick bed.',
+            ],
+            [
+              'Consider a combustion additive trial',
+              'Certain mineral-based additives modify the melting point of alkali silicates and can dramatically reduce clinker severity. These require a site assessment first — they are not a universal fix.',
+            ],
+            [
+              'Use soot blowers or manual lance cleaning on schedule',
+              'Do not wait for a visible problem. Scheduled cleaning prevents the bridge-building that turns soft slag into hard clinker.',
+            ],
+          ].map(([title, body], i) => (
+            <li class="flex gap-4">
+              <span class="w-7 h-7 rounded-full bg-accent text-primary-900 flex items-center justify-center flex-shrink-0 font-bold text-xs mt-0.5">
+                {i + 1}
+              </span>
+              <div>
+                <strong class="text-primary-900">{title}</strong>
+                <p class="mt-1">{body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h2 class="text-2xl font-serif font-semibold text-primary-900 mt-10">The bottom line</h2>
+      <p>
+        Clinker is not inevitable when switching to biomass — but it is almost certain if you switch
+        without checking ash chemistry, tuning air distribution and matching the fuel spec to your
+        grate type. A competent biomass supplier should be doing this analysis before the first
+        delivery. If yours is not, that is worth asking about.
+      </p>
+
+      <div class="card bg-primary-900 text-cream mt-10">
+        <h3 class="font-serif font-semibold text-cream mb-2">About the author</h3>
+        <p class="text-cream/70 text-sm">
+          Subhash Jadhav is a certified Energy Auditor (BEE) and Boiler Operation Engineer (BOE)
+          with over 20 years of experience in industrial combustion systems across Maharashtra. He
+          co-founded Devika Biogreen Energy to bring engineering-led fuel supply to Indian industry.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <CTABand
+    heading="Struggling with Clinker?"
+    subheading="We assess your grate, fuel and air distribution before recommending a fix."
+    primaryLabel="Request Site Assessment"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

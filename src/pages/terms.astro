@@ -1,0 +1,53 @@
+﻿---
+// src/pages/terms.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title="Terms of Use" description="Terms of Use for the Devika Biogreen Energy website.">
+  <section class="bg-primary py-12">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl font-serif font-bold text-cream">Terms of Use</h1>
+      <p class="text-cream/50 text-sm mt-2">Last updated: September 2025</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-stone max-w-none">
+      <h2>1. Use of this website</h2>
+      <p>
+        This website is provided for informational purposes only. Content is subject to change
+        without notice.
+      </p>
+
+      <h2>2. No warranty on technical claims</h2>
+      <p>
+        Product specifications, calorific values and efficiency figures are indicative and subject
+        to feedstock batch variation. They do not constitute a warranty or guarantee of performance.
+        Rely on lab certificates provided with each consignment for procurement decisions.
+      </p>
+
+      <h2>3. Carbon credit information</h2>
+      <p>
+        Information about carbon credits is provided for general awareness only and does not
+        constitute financial or regulatory advice. Eligibility, methodology and market prices change
+        frequently.
+      </p>
+
+      <h2>4. Intellectual property</h2>
+      <p>
+        All content on this website is the property of Devika Biogreen Energy unless otherwise
+        stated. Do not reproduce without written permission.
+      </p>
+
+      <h2>5. Governing law</h2>
+      <p>
+        These terms are governed by the laws of Maharashtra, India. Disputes are subject to the
+        exclusive jurisdiction of courts in Jalgaon, Maharashtra.
+      </p>
+
+      <h2>6. Contact</h2>
+      <p>Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </section>
+</BaseLayout>

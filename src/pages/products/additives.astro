@@ -1,0 +1,426 @@
+---
+// src/pages/products/additives.astro
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE, getWhatsAppUrl } from '../../data/site';
+import biomassImg from '../../assets/images/products/thermoviq-biomassadd.jpeg';
+import coalImg from '../../assets/images/products/thermoviq-coaladd.jpeg';
+import brickImg from '../../assets/images/products/thermoviq-brickadd.jpeg';
+
+const rawProducts = [
+  {
+    id: 'thermoviq-biomassadd',
+    shortLabel: 'BiomassAdd',
+    badge: 'For Biomass Fuel',
+    badgeClass: 'bg-primary text-cream',
+    name: 'ThermoViq BiomassAdd',
+    subtitle: 'PREMIUM — Thermoactive Catalyst for Biomass Fuel',
+    image: biomassImg,
+    alt: 'ThermoViq BiomassAdd 500 g pouch — thermoactive catalyst for biomass fuel boilers',
+    netWeight: '500 g',
+    dosage: '500 g / MT of biomass fuel',
+    application:
+      'Cleaner burn and higher combustion efficiency for biomass pellets, briquettes and agro-residue boilers.',
+    waMessage: 'Hello, I would like to enquire about ThermoViq BiomassAdd.',
+  },
+  {
+    id: 'thermoviq-coaladd',
+    shortLabel: 'CoalAdd',
+    badge: 'For Coal',
+    badgeClass: 'bg-slate-800 text-cream',
+    name: 'ThermoViq CoalAdd',
+    subtitle: 'PREMIUM — Thermoactive Catalyst for Coal',
+    image: coalImg,
+    alt: 'ThermoViq CoalAdd 500 g pouch — thermoactive catalyst for coal-fired boilers and TFHs',
+    netWeight: '500 g',
+    dosage: '500 g / MT of coal',
+    application:
+      'Engineered for coal-fired boilers and thermic fluid heaters to control clinker, slagging and unburnt carbon.',
+    waMessage: 'Hello, I would like to enquire about ThermoViq CoalAdd.',
+  },
+  {
+    id: 'thermoviq-brickadd',
+    shortLabel: 'BrickAdd',
+    badge: 'For Brick Kilns',
+    badgeClass: 'bg-rust text-cream',
+    name: 'ThermoViq BrickAdd',
+    subtitle: 'PREMIUM — Thermoactive Catalyst for Brick Kilns',
+    image: brickImg,
+    alt: 'ThermoViq BrickAdd 25 kg pack — thermoactive catalyst for brick kiln firing systems',
+    netWeight: '25 kg',
+    dosage: '500 g / MT of fuel',
+    application:
+      'Formulated specifically for brick manufacturers seeking steadier firing, better colour and higher kiln yield.',
+    waMessage: 'Hello, I would like to enquire about ThermoViq BrickAdd.',
+  },
+];
+
+// Generate optimized WebP lightbox assets (avoids shipping raw unoptimized JPEGs)
+const products = await Promise.all(
+  rawProducts.map(async (p) => {
+    const lightboxWebp = await getImage({ src: p.image, format: 'webp', width: 1600 });
+    return { ...p, lightboxSrc: lightboxWebp.src };
+  })
+);
+
+const productSchemas = products.map((p) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  description: p.application,
+  brand: { '@type': 'Brand', name: 'ThermoViq' },
+  seller: { '@id': `${SITE.url}/#organization` },
+  image: new URL(p.lightboxSrc, SITE.url).href,
+  category: 'Industrial Combustion Fuel Additive',
+  url: `${SITE.url}/products/additives/#${p.id}`,
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Pack Size', value: p.netWeight },
+    { '@type': 'PropertyValue', name: 'Typical Dosage', value: p.dosage },
+  ],
+}));
+---
+
+<BaseLayout
+  title="Fuel Additives — ThermoViq Series"
+  description="ThermoViq catalysts (BiomassAdd, CoalAdd, BrickAdd) to reduce slagging, clinker, fouling and unburnt carbon in boilers, TFHs and brick kilns."
+  schemas={productSchemas}
+>
+  <section class="bg-primary py-16" aria-labelledby="additives-heading">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[{ label: 'Products', href: '/products' }, { label: 'Fuel Additives' }]}
+      />
+      <div class="gold-rule mb-6"></div>
+      <p class="section-label mb-2">ThermoViq Catalyst Series</p>
+      <h1 id="additives-heading" class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4">
+        Fuel Additives
+      </h1>
+      <p class="text-cream/75 text-lg max-w-2xl">
+        Purpose-formulated thermoactive catalysts for biomass boilers, coal-fired systems and brick
+        kilns — designed to tackle slagging, clinker, fouling and unburnt carbon.
+      </p>
+    </div>
+  </section>
+
+  <!-- ThermoViq Product Lineup -->
+  <section
+    class="py-16 bg-cream border-b border-cream-dark"
+    aria-labelledby="thermoviq-lineup-heading"
+  >
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+        <p class="section-label mb-2">Our Additive Range</p>
+        <div class="gold-rule mx-auto mb-4"></div>
+        <h2
+          id="thermoviq-lineup-heading"
+          class="text-3xl sm:text-4xl font-serif font-bold text-primary-900 mb-3"
+        >
+          Meet the ThermoViq Lineup
+        </h2>
+        <p class="text-dark/70 text-sm sm:text-base">
+          Three application-specific formulations, each dosed at <strong class="text-primary-900"
+            >500 g per MT of fuel</strong
+          >. Click any banner to view full size.
+        </p>
+      </div>
+
+      <!-- Quick jump tabs -->
+      <nav
+        aria-label="Jump to ThermoViq product"
+        class="flex flex-wrap justify-center gap-2.5 mb-10 reveal"
+      >
+        {
+          products.map((p) => (
+            <a
+              href={`#${p.id}`}
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-cream-dark text-sm font-medium text-primary-900 hover:border-accent hover:bg-accent/10 transition-colors shadow-sm"
+            >
+              <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+              {p.shortLabel}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="space-y-10">
+        {
+          products.map((p, i) => (
+            <article
+              id={p.id}
+              class="scroll-mt-24 bg-white border border-cream-dark rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-accent/60 transition-all duration-300 group reveal"
+              style={`animation-delay:${i * 0.08}s`}
+            >
+              {/* 16:9 widescreen banner stage (zero cropping) */}
+              <button
+                type="button"
+                class="relative block w-full aspect-[16/9] overflow-hidden bg-white cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset text-left"
+                data-lightbox-trigger
+                data-lightbox-src={p.lightboxSrc}
+                data-lightbox-title={p.name}
+                data-lightbox-subtitle={`${p.subtitle} · Pack: ${p.netWeight} · Dose: ${p.dosage}`}
+                aria-label={`View full-size banner of ${p.name}`}
+              >
+                <Image
+                  src={p.image}
+                  alt={p.alt}
+                  widths={[640, 1024, 1600]}
+                  sizes="(max-width: 1200px) 100vw, 1152px"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : 'auto'}
+                  decoding={i === 0 ? 'sync' : 'async'}
+                  class="w-full h-full object-cover object-center group-hover:scale-[1.015] transition-transform duration-500"
+                />
+                <span
+                  class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 inline-flex items-center gap-1.5 bg-primary/85 backdrop-blur-sm text-cream text-xs font-medium px-3 py-1.5 rounded-full opacity-90 group-hover:opacity-100 transition-opacity shadow"
+                  aria-hidden="true"
+                >
+                  <svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fill-rule="evenodd"
+                      d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8zm6-2a.75.75 0 01.75.75v1.5h1.5a.75.75 0 010 1.5h-1.5v1.5a.75.75 0 01-1.5 0v-1.5h-1.5a.75.75 0 010-1.5h1.5v-1.5A.75.75 0 018 6z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Expand View
+                </span>
+              </button>
+
+              {/* Thin gold divider */}
+              <div class="h-0.5 bg-gradient-to-r from-accent/15 via-accent to-accent/15" />
+
+              {/* Executive spec & action bar */}
+              <div class="p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span
+                      class={`px-2.5 py-0.5 rounded text-[11px] font-semibold tracking-wide uppercase ${p.badgeClass}`}
+                    >
+                      {p.badge}
+                    </span>
+                    <span class="text-xs font-medium text-dark/65">
+                      Pack: <strong class="text-primary-900">{p.netWeight}</strong>
+                    </span>
+                    <span class="text-dark/40" aria-hidden="true">
+                      ·
+                    </span>
+                    <span class="text-xs font-medium text-dark/65">
+                      Dose: <strong class="text-primary-900">{p.dosage}</strong>
+                    </span>
+                  </div>
+                  <h3 class="text-2xl font-serif font-bold text-primary-900">{p.name}</h3>
+                  <p class="text-sm text-dark/70 leading-relaxed">{p.application}</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 lg:flex-shrink-0">
+                  <a
+                    href={getWhatsAppUrl(p.waMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-cream text-sm font-semibold hover:bg-primary-800 transition-colors shadow-sm"
+                  >
+                    Enquire on WhatsApp
+                  </a>
+                  <a
+                    href="/contact?product=additives"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border-2 border-accent text-primary-900 text-sm font-semibold hover:bg-accent transition-colors"
+                  >
+                    Request Trial
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical details -->
+  <section class="py-16 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">Problems We Target</h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+          {
+            [
+              {
+                title: 'Slagging',
+                desc: 'High-temperature fusion of ash deposits on furnace walls and superheater surfaces, reducing heat transfer and requiring forced outages to clean.',
+              },
+              {
+                title: 'Clinker Formation',
+                desc: 'Molten or semi-molten ash deposits on grate bars that fuse into hard masses, obstructing airflow and increasing manual cleaning hours.',
+              },
+              {
+                title: 'Fouling',
+                desc: 'Lower-temperature deposits on convective surfaces (economiser, air preheater) that insulate tubes and raise flue gas exit temperature.',
+              },
+              {
+                title: 'Unburnt Carbon',
+                desc: 'High carbon-in-ash indicates incomplete combustion — a direct heat loss. Additive helps improve ignition and burn-out of char particles.',
+              },
+            ].map((p) => (
+              <div class="flex gap-3">
+                <div class="text-rust font-bold text-lg flex-shrink-0" aria-hidden="true">
+                  ⚠
+                </div>
+                <div>
+                  <h3 class="font-semibold text-primary-900 text-sm mb-0.5">{p.title}</h3>
+                  <p class="text-dark/70 text-sm leading-relaxed">{p.desc}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">How It Works</h2>
+        <p class="text-dark/75 text-sm leading-relaxed">
+          Our combustion additive program uses mineral-based and catalytic compounds that modify the
+          melting point of ash minerals, promote more complete oxidation of carbon, and inhibit the
+          formation of sticky deposits on heat transfer surfaces.
+        </p>
+        <p class="text-dark/75 text-sm leading-relaxed mt-3">
+          The additive is dosed into the fuel feed or applied to the grate — the method and dosing
+          rate are determined only after we inspect your boiler and analyse a fuel sample. We do not
+          recommend additives without a site assessment.
+        </p>
+      </div>
+
+      <div class="card reveal bg-amber-50 border-amber-200">
+        <h2 class="text-lg font-serif font-semibold text-amber-900 mb-2">Important Disclaimer</h2>
+        <p class="text-amber-900 text-sm leading-relaxed">
+          Additive performance varies significantly with fuel type, ash chemistry, boiler design and
+          operating conditions. We do not guarantee specific outcomes or percentages without
+          conducting a baseline trial on your installation. All claims are subject to a site
+          assessment and controlled pilot before any commitment.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+          Our Assessment Process
+        </h2>
+        <ol class="space-y-3">
+          {
+            [
+              'Review your boiler design, fuel type and current problems',
+              'Collect a fuel sample for ash chemistry analysis',
+              'Recommend an appropriate additive type and dosing method',
+              'Conduct a controlled pilot trial with before/after measurement',
+              'Only then supply in volume if the trial is successful',
+            ].map((step, i) => (
+              <li class="flex gap-3 items-start text-sm text-dark/75">
+                <span class="w-6 h-6 rounded-full bg-accent text-primary-900 flex items-center justify-center flex-shrink-0 font-semibold text-xs">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div
+    id="product-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-primary-900/90 backdrop-blur-sm p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div
+      class="relative max-w-5xl w-full bg-white rounded-xl overflow-hidden shadow-2xl border border-accent/40"
+    >
+      <button
+        type="button"
+        id="lightbox-close"
+        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-primary/85 text-cream hover:bg-primary flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        aria-label="Close product image preview"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+            clip-rule="evenodd"></path>
+        </svg>
+      </button>
+      <img id="lightbox-img" alt="" class="w-full max-h-[75vh] object-contain bg-cream/30" />
+      <div
+        class="px-5 py-3.5 bg-primary text-cream flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
+      >
+        <p id="lightbox-title" class="font-serif font-semibold text-base"></p>
+        <p id="lightbox-subtitle" class="text-xs text-accent"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('product-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxSubtitle = document.getElementById('lightbox-subtitle');
+    const closeBtn = document.getElementById('lightbox-close');
+    let lastTrigger: HTMLElement | null = null;
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lightboxImg) {
+        lightboxImg.removeAttribute('src');
+      }
+      lastTrigger?.focus();
+      lastTrigger = null;
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-lightbox-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-lightbox-src') || '';
+        const title = btn.getAttribute('data-lightbox-title') || '';
+        const subtitle = btn.getAttribute('data-lightbox-subtitle') || '';
+        lastTrigger = btn;
+        if (lightboxImg && src) {
+          lightboxImg.src = src;
+          lightboxImg.alt = title;
+        }
+        if (lightboxTitle) lightboxTitle.textContent = title;
+        if (lightboxSubtitle) lightboxSubtitle.textContent = subtitle;
+        if (lightbox) {
+          lightbox.classList.remove('hidden');
+          lightbox.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          closeBtn?.focus();
+        }
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'Tab') {
+        // Only the close button is focusable inside the modal; keep focus trapped.
+        e.preventDefault();
+        closeBtn?.focus();
+      }
+    });
+  </script>
+
+  <CTABand
+    heading="Struggling with Clinker or Slagging?"
+    subheading="Let our engineer review your fuel and boiler before we recommend a ThermoViq additive."
+    primaryLabel="Request Site Assessment"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

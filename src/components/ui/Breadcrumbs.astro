@@ -1,0 +1,74 @@
+---
+// src/components/ui/Breadcrumbs.astro
+import { SITE } from '../../data/site';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  variant?: 'dark' | 'light';
+}
+
+const { items, variant = 'dark' } = Astro.props;
+
+const allItems: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, ...items];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: allItems.map((item, index) => {
+    const entry: Record<string, unknown> = {
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.label,
+    };
+    if (item.href) {
+      entry.item = new URL(item.href, SITE.url).href;
+    } else if (index === allItems.length - 1) {
+      entry.item = new URL(Astro.url.pathname, SITE.url).href;
+    }
+    return entry;
+  }),
+};
+
+const linkClass =
+  variant === 'dark'
+    ? 'text-cream/75 hover:text-accent transition-colors'
+    : 'text-dark/70 hover:text-accent transition-colors';
+const currentClass =
+  variant === 'dark' ? 'text-accent font-medium' : 'text-primary-900 font-medium';
+const sepClass = variant === 'dark' ? 'text-cream/40' : 'text-dark/40';
+---
+
+<nav aria-label="Breadcrumb" class="mb-6">
+  <ol class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
+    {
+      allItems.map((item, index) => {
+        const isLast = index === allItems.length - 1;
+        return (
+          <li class="inline-flex items-center gap-1.5">
+            {!isLast && item.href ? (
+              <a href={item.href} class={linkClass}>
+                {item.label}
+              </a>
+            ) : (
+              <span class={currentClass} aria-current={isLast ? 'page' : undefined}>
+                {item.label}
+              </span>
+            )}
+            {!isLast && (
+              <span class={sepClass} aria-hidden="true">
+                /
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

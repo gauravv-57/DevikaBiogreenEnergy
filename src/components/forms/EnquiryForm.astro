@@ -1,0 +1,325 @@
+---
+// src/components/forms/EnquiryForm.astro
+// Posts to Web3Forms (managed static form service — zero backend required).
+// Set PUBLIC_WEB3FORMS_KEY in .env (local) and Cloudflare Pages environment variables (production).
+import { SITE } from '../../data/site';
+
+const web3Key = (import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '').trim();
+---
+
+<form
+  id="enquiry-form"
+  class="space-y-5"
+  novalidate
+  aria-label="Contact enquiry form"
+  data-fallback-email={SITE.email}
+  data-fallback-phone={SITE.phones[0]?.number ?? ''}
+>
+  <!-- Web3Forms hidden fields -->
+  <input type="hidden" name="access_key" value={web3Key} />
+  <input type="hidden" name="subject" value={`New Enquiry – ${SITE.name}`} />
+  <input type="hidden" name="from_name" value={`${SITE.name} Website`} />
+  <!-- Honeypot spam trap (must stay hidden from real users) -->
+  <input
+    type="checkbox"
+    name="botcheck"
+    class="sr-only"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="contact-name" class="block text-sm font-medium text-dark mb-1">
+        Name &amp; Designation <span class="text-rust" aria-label="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="contact-name"
+        name="name"
+        required
+        minlength="2"
+        maxlength="120"
+        autocomplete="name"
+        placeholder="e.g. Rajesh Patil, Utility Engineer"
+        class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
+      />
+    </div>
+    <div>
+      <label for="contact-company" class="block text-sm font-medium text-dark mb-1">
+        Company &amp; Sector <span class="text-rust" aria-label="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="contact-company"
+        name="company"
+        required
+        minlength="2"
+        maxlength="150"
+        autocomplete="organization"
+        placeholder="e.g. ABC Textiles, Textile"
+        class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
+      />
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="contact-phone" class="block text-sm font-medium text-dark mb-1">
+        Phone <span class="text-rust" aria-label="required">*</span>
+      </label>
+      <input
+        type="tel"
+        id="contact-phone"
+        name="phone"
+        required
+        minlength="7"
+        maxlength="20"
+        pattern="[0-9+\-\s()]{7,20}"
+        autocomplete="tel"
+        placeholder="+91 98XXX XXXXX"
+        class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
+      />
+    </div>
+    <div>
+      <label for="contact-email" class="block text-sm font-medium text-dark mb-1">Email</label>
+      <input
+        type="email"
+        id="contact-email"
+        name="email"
+        maxlength="150"
+        autocomplete="email"
+        placeholder="you@company.com"
+        class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
+      />
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="contact-equipment" class="block text-sm font-medium text-dark mb-1">
+        Equipment Type
+      </label>
+      <select
+        id="contact-equipment"
+        name="equipment_type"
+        class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
+      >
+        <option value="">Select equipment</option>
+        <option>Fire tube boiler</option>
+        <option>Water tube boiler</option>
+        <option>Thermic fluid heater (TFH)</option>
+        <option>Hot air generator</option>
+        <option>Brick kiln</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="contact-grate" class="block text-sm font-medium text-dark mb-1">
+        Grate / Furnace Type
+      </label>
+      <select
+        id="contact-grate"
+        name="grate_type"
+        class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
+      >
+        <option value="">Select grate type</option>
+        <option>Chain / travelling grate</option>
+        <option>Fixed grate / stepped grate</option>
+        <option>Stoker fired</option>
+        <option>Pellet burner</option>
+        <option>Underfeed stoker</option>
+        <option>Not sure</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="contact-fuel" class="block text-sm font-medium text-dark mb-1">
+        Current Fuel &amp; Monthly Tonnage
+      </label>
+      <input
+        type="text"
+        id="contact-fuel"
+        name="current_fuel"
+        maxlength="120"
+        placeholder="e.g. Coal, ~50 TPM"
+        class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
+      />
+    </div>
+    <div>
+      <label for="contact-product" class="block text-sm font-medium text-dark mb-1">
+        Preferred Product / Service
+      </label>
+      <select
+        id="contact-product"
+        name="preferred_product"
+        class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
+      >
+        <option value="">Select one</option>
+        <option value="Biomass Pellets">Biomass Pellets</option>
+        <option value="Biomass Briquettes">Biomass Briquettes</option>
+        <option value="Fuel Additives">Fuel Additives</option>
+        <option value="Carbon Credits">Carbon Credits</option>
+        <option value="O&M Contract">O&amp;M Contract</option>
+        <option value="Spares Supply">Spares Supply</option>
+        <option value="Energy Audit">Energy Audit</option>
+        <option value="Not sure — need assessment">Not sure — need assessment</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="contact-message" class="block text-sm font-medium text-dark mb-1">Message</label>
+    <textarea
+      id="contact-message"
+      name="message"
+      rows="4"
+      maxlength="2000"
+      placeholder="Tell us about your requirements or any specific challenge you are facing…"
+      class="w-full border border-cream-dark rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition resize-y"
+    ></textarea>
+  </div>
+
+  <!-- Accessible live status region -->
+  <div aria-live="polite" class="space-y-2">
+    <div
+      id="form-success"
+      class="hidden rounded bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-900"
+      role="status"
+    >
+      Thank you — your enquiry has been received. Our team will respond within one working day.
+    </div>
+    <div
+      id="form-error"
+      class="hidden rounded bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-900"
+      role="alert"
+    >
+      <span id="form-error-text">
+        Something went wrong while sending your enquiry. Please email us directly at
+        <a href={`mailto:${SITE.email}`} class="underline font-medium">{SITE.email}</a>
+        or call {SITE.phones[0]?.number}.
+      </span>
+    </div>
+  </div>
+
+  <button type="submit" id="form-submit" class="btn-primary w-full justify-center text-base">
+    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path
+        d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"
+      ></path>
+    </svg>
+    <span id="form-submit-label">Send Enquiry</span>
+  </button>
+
+  <p class="text-xs text-dark/65 text-center">
+    No spam. Your details are used solely to respond to this enquiry. See our{' '}
+    <a href="/privacy-policy" class="underline hover:text-accent">Privacy Policy</a>.
+  </p>
+</form>
+
+<script>
+  const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
+  const successDiv = document.getElementById('form-success');
+  const errorDiv = document.getElementById('form-error');
+  const errorText = document.getElementById('form-error-text');
+  const submitBtn = document.getElementById('form-submit') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('form-submit-label');
+  const productSelect = document.getElementById('contact-product') as HTMLSelectElement | null;
+
+  // Pre-select product/service from URL query string (e.g. /contact?product=pellets)
+  const productMap: Record<string, string> = {
+    pellets: 'Biomass Pellets',
+    briquettes: 'Biomass Briquettes',
+    additives: 'Fuel Additives',
+    'carbon-credits': 'Carbon Credits',
+    om: 'O&M Contract',
+    spares: 'Spares Supply',
+    audit: 'Energy Audit',
+  };
+  const params = new URLSearchParams(window.location.search);
+  const requestedProduct = params.get('product')?.toLowerCase() ?? '';
+  if (productSelect && productMap[requestedProduct]) {
+    productSelect.value = productMap[requestedProduct];
+  }
+
+  let isSubmitting = false;
+
+  function showError(message?: string) {
+    if (message && errorText) {
+      errorText.textContent = message;
+    }
+    errorDiv?.classList.remove('hidden');
+    successDiv?.classList.add('hidden');
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    // Reset previous messages
+    successDiv?.classList.add('hidden');
+    errorDiv?.classList.add('hidden');
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+
+    // Client-side honeypot short-circuit
+    if (data.get('botcheck')) {
+      form.reset();
+      successDiv?.classList.remove('hidden');
+      return;
+    }
+
+    const accessKey = String(data.get('access_key') ?? '').trim();
+    const fallbackEmail = form.getAttribute('data-fallback-email') ?? '';
+    const fallbackPhone = form.getAttribute('data-fallback-phone') ?? '';
+
+    if (!accessKey || accessKey === 'your_web3forms_access_key_here') {
+      showError(
+        `Online form submission is not yet configured. Please reach us directly at ${fallbackEmail} or call ${fallbackPhone}.`
+      );
+      return;
+    }
+
+    isSubmitting = true;
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending…';
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+        signal: controller.signal,
+      });
+
+      const json = (await res.json()) as { success?: boolean; message?: string };
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || 'Submission failed');
+      }
+
+      successDiv?.classList.remove('hidden');
+      errorDiv?.classList.add('hidden');
+      form.reset();
+    } catch {
+      showError(
+        `Unable to submit your enquiry right now. Please email us directly at ${fallbackEmail} or call ${fallbackPhone}.`
+      );
+    } finally {
+      window.clearTimeout(timeoutId);
+      isSubmitting = false;
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send Enquiry';
+    }
+  });
+</script>

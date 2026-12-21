@@ -1,0 +1,145 @@
+---
+// src/pages/about.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="About Us"
+  description="The story behind Devika Biogreen Energy — built from 20+ years of hands-on boiler-room experience in Maharashtra."
+>
+  <!-- Hero -->
+  <section class="bg-primary py-20" aria-labelledby="about-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="flex justify-center"><Breadcrumbs items={[{ label: 'About Us' }]} /></div>
+      <p class="section-label mb-3">Our Story</p>
+      <div class="gold-rule mx-auto mb-6"></div>
+      <h1
+        id="about-heading"
+        class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-6 text-balance"
+      >
+        Born on the Boiler Room Floor
+      </h1>
+      <p class="text-cream/70 text-lg leading-relaxed max-w-2xl mx-auto">
+        Devika Biogreen Energy wasn't started by investors or consultants. It was built by engineers
+        who spent years inside boiler rooms across Maharashtra — troubleshooting slagging grates,
+        diagnosing furnace inefficiencies and watching plants overspend on fuel simply because no
+        one was matching the fuel spec to the machine.
+      </p>
+    </div>
+  </section>
+
+  <!-- Story body -->
+  <section class="py-20 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="prose prose-stone max-w-none reveal">
+        <p class="text-xl text-dark/70 leading-relaxed mb-8">
+          The founding insight was simple: industrial biomass is a commodity business that behaves
+          like an engineering business. A boiler that runs perfectly on one grade of coal can coke
+          up and clinker within weeks on the wrong biomass — and yet most suppliers simply deliver
+          whatever they have in stock and leave.
+        </p>
+
+        <blockquote class="border-l-4 border-accent pl-6 my-10 not-italic">
+          <p class="text-2xl font-serif text-primary-900 leading-snug">
+            "We are combustion engineers first, fuel suppliers second. The fuel we sell should make
+            your boiler run better — not just burn."
+          </p>
+        </blockquote>
+
+        <p class="text-dark/70 leading-relaxed">
+          This philosophy drives everything: we assess your plant before we propose a product, we
+          match pellet or briquette specifications to your grate type and furnace geometry, and we
+          monitor combustion performance after every switch. If the numbers don't improve, we keep
+          working until they do.
+        </p>
+      </div>
+
+      <!-- Team -->
+      <div class="mt-16">
+        <h2 class="text-2xl font-serif font-bold text-primary-900 mb-8 reveal">Our Team</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {
+            SITE.founders.map((founder) => (
+              <div class="card reveal">
+                {/* Placeholder portrait */}
+                <div class="w-20 h-20 rounded-full bg-primary-900 flex items-center justify-center mb-4 border-2 border-accent">
+                  <span class="text-2xl text-accent font-serif font-bold">
+                    {founder.name
+                      .split(' ')
+                      .map((n) => n[0])
+                      .join('')}
+                  </span>
+                </div>
+                <h3 class="text-xl font-serif font-semibold text-primary-900">{founder.name}</h3>
+                {founder.role && <p class="text-accent text-sm font-medium mb-2">{founder.role}</p>}
+                {founder.credentials && (
+                  <p class="text-sm text-dark/60 mb-1">🎓 {founder.credentials}</p>
+                )}
+                {founder.boe && <p class="text-xs text-dark/65">BOE: {founder.boe}</p>}
+                <a
+                  href={`tel:${founder.phone.replace(/\s/g, '')}`}
+                  class="mt-3 inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent-dark"
+                >
+                  📞 {founder.phone}
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="mt-16 reveal">
+        <h2 class="text-2xl font-serif font-bold text-primary-900 mb-8">Our Values</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          {
+            [
+              {
+                title: 'Technical honesty',
+                desc: 'We will not sell you a product that does not fit your boiler, even if we carry it in stock.',
+              },
+              {
+                title: 'Operator empathy',
+                desc: 'We know what it means to be responsible for steam pressure at 2 AM. We design services around that reality.',
+              },
+              {
+                title: 'Compliance first',
+                desc: 'GST-registered. BOE-certified. We operate in the formal economy and document everything.',
+              },
+              {
+                title: 'Long-term relationships',
+                desc: 'Our margins come from repeat business, not one-off sales. Your success is our business model.',
+              },
+            ].map((val) => (
+              <div class="flex gap-4">
+                <div class="gold-rule mt-2 flex-shrink-0 w-6 h-0.5" />
+                <div>
+                  <h3 class="font-semibold text-primary-900 mb-1">{val.title}</h3>
+                  <p class="text-sm text-dark/60">{val.desc}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="mt-12 card reveal">
+        <h3 class="font-serif font-semibold text-primary-900 text-lg mb-1">
+          📍 Based in Jalgaon, Serving North Maharashtra
+        </h3>
+        <p class="text-sm text-dark/60">
+          {SITE.address.city}, {SITE.address.state} · {SITE.gstin}
+        </p>
+        <p class="text-sm text-dark/60 mt-1">
+          Operating across Maharashtra, Gujarat and Madhya Pradesh.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

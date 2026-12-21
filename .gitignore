@@ -1,0 +1,30 @@
+# Build output
+dist/
+# Generated types
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Environment variables (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Local tooling / raw unoptimized assets (keep out of repo)
+cloudflared.exe
+product_image/
+.lighthouseci/
+coverage/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.idea/

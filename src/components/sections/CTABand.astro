@@ -1,0 +1,53 @@
+---
+// src/components/sections/CTABand.astro
+import { getWhatsAppUrl } from '../../data/site';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  heading = 'Ready to Cut Fuel Costs and Lower Emissions?',
+  subheading = 'Get a free, no-obligation Fuel & Combustion Assessment from our BOE-certified engineer.',
+  primaryLabel = 'Request Free Assessment',
+  primaryHref = '/contact',
+  secondaryLabel = 'WhatsApp Us',
+  secondaryHref = getWhatsAppUrl(),
+} = Astro.props;
+---
+
+<section class="py-20 bg-primary relative overflow-hidden" aria-labelledby="cta-heading">
+  <div class="absolute inset-0 opacity-10" aria-hidden="true">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-accent rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-rust rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+    <div class="gold-rule mx-auto mb-6"></div>
+    <h2
+      id="cta-heading"
+      class="text-3xl sm:text-4xl font-serif font-bold text-cream mb-4 text-balance"
+    >
+      {heading}
+    </h2>
+    <p class="text-cream/75 text-lg mb-8">{subheading}</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href={primaryHref} class="btn-primary text-base justify-center" id="cta-band-primary">
+        {primaryLabel}
+      </a>
+      <a
+        href={secondaryHref}
+        class="btn-outline text-base justify-center"
+        id="cta-band-secondary"
+        target={secondaryHref.startsWith('http') ? '_blank' : undefined}
+        rel={secondaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+      >
+        {secondaryLabel}
+      </a>
+    </div>
+  </div>
+</section>

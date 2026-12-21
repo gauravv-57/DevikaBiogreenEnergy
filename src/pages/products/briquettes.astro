@@ -1,0 +1,218 @@
+---
+// src/pages/products/briquettes.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Biomass Briquettes (90 mm)',
+  description:
+    'Dense 90 mm compressed biomass briquettes for fixed grate, stepped grate and chain grate industrial boilers and thermic fluid heaters.',
+  brand: {
+    '@type': 'Brand',
+    name: SITE.name,
+  },
+  manufacturer: {
+    '@id': `${SITE.url}/#organization`,
+  },
+  category: 'Industrial Biomass Fuel',
+  url: `${SITE.url}/products/briquettes/`,
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Diameter', value: '90 mm (±2 mm)' },
+    { '@type': 'PropertyValue', name: 'GCV (as received, indicative)', value: '4000 kcal/kg' },
+    { '@type': 'PropertyValue', name: 'Moisture target', value: '≤12% (verify per batch)' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Biomass Briquettes (90 mm)"
+  description="Dense 90 mm biomass briquettes for fixed grate and chain grate boilers. Controlled moisture and batch lab certificates. Jalgaon, Maharashtra."
+  schema={productSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="briquettes-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[{ label: 'Products', href: '/products' }, { label: 'Biomass Briquettes' }]}
+      />
+      <div class="gold-rule mb-6"></div>
+      <h1 id="briquettes-heading" class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4">
+        Biomass Briquettes
+      </h1>
+      <p class="text-cream/75 text-lg">
+        90 mm · Fixed grate, stepped grate and chain grate boilers
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+              What are biomass briquettes?
+            </h2>
+            <p class="text-dark/75 text-sm leading-relaxed">
+              Biomass briquettes are large-diameter compressed fuel cylinders, typically used in
+              boilers where fuel is loaded manually or via gravity-fed chutes. Their high density
+              and larger cross-section give a slower, more uniform burn compared to loose biomass —
+              making them suitable for chain grate and fixed grate boilers where fuel bed management
+              is critical.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+              Technical Specifications
+              <span class="text-xs text-dark/65 font-sans font-normal ml-2"
+                >(Typical — verify with batch lab report)</span
+              >
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm" role="table">
+                <thead>
+                  <tr class="bg-primary-900">
+                    <th scope="col" class="text-left px-4 py-2 text-cream/85 font-medium rounded-tl"
+                      >Parameter</th
+                    >
+                    <th scope="col" class="text-left px-4 py-2 text-cream/85 font-medium rounded-tr"
+                      >90 mm Briquette</th
+                    >
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    [
+                      ['Diameter', '90 mm ±2 mm'],
+                      ['Length', 'Variable (natural break)'],
+                      ['GCV (as received)', '4000 kcal/kg'],
+                      ['Moisture content', '≤12% target (verify per batch)'],
+                      ['Ash content', 'Feedstock dependent — see cert.'],
+                    ].map(([param, v90], i) => (
+                      <tr class={i % 2 === 0 ? 'bg-cream-dark' : 'bg-cream'}>
+                        <td class="px-4 py-2.5 text-dark/85 font-medium border-b border-cream-dark">
+                          {param}
+                        </td>
+                        <td class="px-4 py-2.5 text-dark/70 border-b border-cream-dark">{v90}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-dark/65 mt-3">
+              Note: All specs are indicative. A lab certificate is provided with each batch.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+              Suitable Boiler &amp; Grate Types
+            </h2>
+            <ul class="space-y-2 text-sm text-dark/75">
+              {
+                [
+                  'Fixed grate and stepped grate boilers',
+                  'Chain / travelling grate boilers',
+                  'Hand-fed and gravity-fed systems',
+                  'Thermic fluid heaters with manual feed doors',
+                ].map((item) => (
+                  <li class="flex items-start gap-2">
+                    <svg
+                      class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+              Industrial Applications
+            </h2>
+            <p class="text-sm text-dark/75 leading-relaxed">
+              Widely suited to chemical thermic fluid heaters, paper mills, brick kilns,
+              agro-processing and manually fired industrial boilers across Maharashtra, Gujarat and
+              Madhya Pradesh.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="card-green reveal">
+            <h3 class="font-serif font-semibold text-cream mb-3">Request Briquette Sample</h3>
+            <p class="text-cream/75 text-sm mb-4">
+              Get a batch sample and test certificate before committing to bulk.
+            </p>
+            <a
+              href="/contact?product=briquettes"
+              class="btn-primary w-full justify-center text-sm"
+              id="briquettes-cta">Request Sample</a
+            >
+          </div>
+          <div class="card reveal">
+            <h3 class="font-semibold text-primary-900 mb-3 text-sm">Spec Sheet &amp; Lab Report</h3>
+            <a
+              href="/contact?product=briquettes"
+              class="flex items-center gap-2 text-sm text-accent hover:text-accent-dark font-medium"
+            >
+              Request current batch lab certificate →
+            </a>
+            <p class="text-xs text-dark/65 mt-1">
+              Shared directly per consignment feedstock batch.
+            </p>
+          </div>
+          <div class="card reveal">
+            <h3 class="font-semibold text-primary-900 mb-3 text-sm">Related</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="/products/pellets" class="text-sm text-accent hover:text-accent-dark"
+                  >→ Biomass Pellets</a
+                >
+              </li>
+              <li>
+                <a href="/products/additives" class="text-sm text-accent hover:text-accent-dark"
+                  >→ Fuel Additives</a
+                >
+              </li>
+              <li>
+                <a href="/services/energy-audit" class="text-sm text-accent hover:text-accent-dark"
+                  >→ Boiler Energy Audits</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/blog/pellets-vs-briquettes"
+                  class="text-sm text-accent hover:text-accent-dark"
+                  >→ Pellets vs Briquettes article</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Right Briquette for Your Grate?"
+    subheading="We check your grate loading before recommending a size."
+    primaryLabel="Get Free Assessment"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

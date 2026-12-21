@@ -1,0 +1,248 @@
+---
+// src/pages/products/pellets.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Biomass Pellets (6 mm & 8 mm)',
+  description:
+    'Compressed agricultural and forestry residue biomass pellets in 6 mm and 8 mm diameter for stoker-fired and pellet burner boilers.',
+  brand: {
+    '@type': 'Brand',
+    name: SITE.name,
+  },
+  manufacturer: {
+    '@id': `${SITE.url}/#organization`,
+  },
+  category: 'Industrial Biomass Fuel',
+  url: `${SITE.url}/products/pellets/`,
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Diameter', value: '6 mm or 8 mm (±0.5 mm)' },
+    { '@type': 'PropertyValue', name: 'Length', value: '10–30 mm typical' },
+    { '@type': 'PropertyValue', name: 'GCV (as received, indicative)', value: '3800 kcal/kg' },
+    { '@type': 'PropertyValue', name: 'Moisture target', value: '≤12% (verify per batch)' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Biomass Pellets (6 mm & 8 mm)"
+  description="6 mm & 8 mm biomass pellets for stoker-fired and pellet burner boilers. Controlled moisture, batch lab certificates. Supplied from Jalgaon, Maharashtra."
+  schema={productSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="pellets-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[{ label: 'Products', href: '/products' }, { label: 'Biomass Pellets' }]}
+      />
+      <div class="gold-rule mb-6"></div>
+      <h1 id="pellets-heading" class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4">
+        Biomass Pellets
+      </h1>
+      <p class="text-cream/75 text-lg">6 mm &amp; 8 mm · Stoker-fired and pellet burner systems</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+              What are biomass pellets?
+            </h2>
+            <p class="text-dark/75 text-sm leading-relaxed">
+              Biomass pellets are small-diameter cylindrical fuels produced by compressing
+              agricultural residue (rice husk, sugarcane bagasse, cotton stalks, groundnut shells)
+              or forestry waste under high pressure without binders. The compression produces a
+              dense, uniform fuel that flows well in automated feeding systems and burns
+              predictably.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+              Technical Specifications
+              <span class="text-xs text-dark/65 font-sans font-normal ml-2"
+                >(Typical — verify with batch lab report)</span
+              >
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm" role="table">
+                <thead>
+                  <tr class="bg-primary-900">
+                    <th scope="col" class="text-left px-4 py-2 text-cream/85 font-medium rounded-tl"
+                      >Parameter</th
+                    >
+                    <th scope="col" class="text-left px-4 py-2 text-cream/85 font-medium"
+                      >6 mm Pellet</th
+                    >
+                    <th scope="col" class="text-left px-4 py-2 text-cream/85 font-medium rounded-tr"
+                      >8 mm Pellet</th
+                    >
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    [
+                      ['Diameter', '6 mm ±0.5 mm', '8 mm ±0.5 mm'],
+                      ['Length', '10–30 mm typical', '10–30 mm typical'],
+                      ['GCV (as received)', '3800 kcal/kg', '3800 kcal/kg'],
+                      [
+                        'Moisture content',
+                        '≤12% target (verify per batch)',
+                        '≤12% target (verify per batch)',
+                      ],
+                      [
+                        'Ash content',
+                        'Feedstock dependent — see cert.',
+                        'Feedstock dependent — see cert.',
+                      ],
+                      ['Sulphur', 'Low (biomass feedstock)', 'Low (biomass feedstock)'],
+                    ].map(([param, v6, v8], i) => (
+                      <tr class={i % 2 === 0 ? 'bg-cream-dark' : 'bg-cream'}>
+                        <td class="px-4 py-2.5 text-dark/85 font-medium border-b border-cream-dark">
+                          {param}
+                        </td>
+                        <td class="px-4 py-2.5 text-dark/70 border-b border-cream-dark">{v6}</td>
+                        <td class="px-4 py-2.5 text-dark/70 border-b border-cream-dark">{v8}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-dark/65 mt-3">
+              Note: All specifications are indicative and feedstock-dependent. A lab test
+              certificate is provided with each consignment. Do not use these values for boiler
+              design without verification.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+              Suitable Boiler &amp; Grate Types
+            </h2>
+            <ul class="space-y-2 text-sm text-dark/75">
+              {
+                [
+                  'Stoker-fired boilers (underfeed, overfeed)',
+                  'Pellet burner systems',
+                  'Automatic feeding systems with auger conveyors',
+                  'Chain grate boilers (with appropriate pellet size)',
+                ].map((item) => (
+                  <li class="flex items-start gap-2">
+                    <svg
+                      class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+              Industrial Applications
+            </h2>
+            <p class="text-sm text-dark/75 leading-relaxed">
+              Commonly deployed in textile processing, pharmaceutical utilities, food &amp; dairy
+              plants, chemical units and automated steam boilers requiring consistent load response
+              across Maharashtra, Gujarat and Madhya Pradesh.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">Packaging</h2>
+            <p class="text-sm text-dark/75">
+              Available in 25 kg PP woven bags, 500 kg jumbo bags, or loose bulk — enquire for
+              current availability and minimum order quantity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-5">
+          <div class="card-green reveal">
+            <h3 class="font-serif font-semibold text-cream mb-3">
+              Request Pellet Sample &amp; Spec Sheet
+            </h3>
+            <p class="text-cream/75 text-sm mb-4">
+              Get a batch lab test certificate and sample before placing an order.
+            </p>
+            <a
+              href="/contact?product=pellets"
+              class="btn-primary w-full justify-center text-sm"
+              id="pellets-cta"
+            >
+              Request Sample
+            </a>
+          </div>
+
+          <div class="card reveal">
+            <h3 class="font-semibold text-primary-900 mb-3 text-sm">Spec Sheet &amp; Lab Report</h3>
+            <a
+              href="/contact?product=pellets"
+              class="flex items-center gap-2 text-sm text-accent hover:text-accent-dark font-medium"
+            >
+              Request current batch lab certificate →
+            </a>
+            <p class="text-xs text-dark/65 mt-1">
+              Shared directly per consignment feedstock batch.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h3 class="font-semibold text-primary-900 mb-3 text-sm">Related</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="/products/briquettes" class="text-sm text-accent hover:text-accent-dark"
+                  >→ Biomass Briquettes</a
+                >
+              </li>
+              <li>
+                <a href="/products/additives" class="text-sm text-accent hover:text-accent-dark"
+                  >→ Fuel Additives</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/services/carbon-credits"
+                  class="text-sm text-accent hover:text-accent-dark">→ Carbon Credits Feasibility</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/blog/pellets-vs-briquettes"
+                  class="text-sm text-accent hover:text-accent-dark"
+                  >→ Pellets vs Briquettes: Which Suits Your Boiler?</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Want Pellets That Actually Fit Your Boiler?"
+    subheading="We assess your grate and burner type before recommending a pellet grade."
+    primaryLabel="Get a Free Assessment"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

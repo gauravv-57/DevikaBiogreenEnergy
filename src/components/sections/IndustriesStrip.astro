@@ -1,0 +1,52 @@
+---
+// src/components/sections/IndustriesStrip.astro
+const industries = [
+  { icon: '🧵', name: 'Textile', href: '/industries#textile' },
+  { icon: '⚗️', name: 'Chemical', href: '/industries#chemical' },
+  { icon: '💊', name: 'Pharma', href: '/industries#pharma' },
+  { icon: '🍞', name: 'Food & Dairy', href: '/industries#food-dairy' },
+  { icon: '📄', name: 'Paper', href: '/industries#paper' },
+  { icon: '🌾', name: 'Agro', href: '/industries#agro' },
+  { icon: '🔥', name: 'Boiler Industry', href: '/industries#boiler-industry' },
+  { icon: '🧱', name: 'Brick Kiln', href: '/industries#brick-kiln' },
+];
+---
+
+<section class="py-16 bg-cream-dark" aria-labelledby="industries-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10 reveal">
+      <p class="section-label mb-2">Industries Served</p>
+      <div class="gold-rule mx-auto mb-4"></div>
+      <h2
+        id="industries-heading"
+        class="text-2xl sm:text-3xl font-serif font-bold text-primary-900"
+      >
+        Proven Across High-Heat Industrial Sectors
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {
+        industries.map((ind, i) => (
+          <a
+            href={ind.href}
+            class="card flex flex-col items-center gap-2 py-6 hover:border-accent/50 hover:-translate-y-0.5 transition-all duration-200 text-center reveal"
+            style={`animation-delay:${i * 0.08}s`}
+            aria-label={`${ind.name} industry`}
+          >
+            <span class="text-4xl" aria-hidden="true">
+              {ind.icon}
+            </span>
+            <span class="text-sm font-semibold text-primary-900">{ind.name}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="text-center mt-8 reveal">
+      <a href="/industries" class="btn-outline text-sm" id="industries-cta">
+        See How We Help Each Industry
+      </a>
+    </div>
+  </div>
+</section>

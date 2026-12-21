@@ -1,0 +1,183 @@
+---
+// src/layouts/BaseLayout.astro
+import { SITE } from '../data/site';
+import { isProductionIndexingEnabled } from '../config/domain.mjs';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppButton from '../components/layout/WhatsAppButton.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  canonical?: string;
+  noindex?: boolean;
+  schema?: object;
+  schemas?: object[];
+}
+
+const {
+  title,
+  description = SITE.description,
+  ogImage = '/og-image.jpg',
+  ogImageAlt = `${SITE.name} — ${SITE.tagline}`,
+  ogType = 'website',
+  canonical,
+  noindex = false,
+  schema,
+  schemas = [],
+} = Astro.props;
+
+const fullTitle =
+  title === SITE.name || title.startsWith(`${SITE.name} |`) ? title : `${title} | ${SITE.name}`;
+
+// Normalize canonical URL: strip query params and enforce trailing slash matching astro.config.mjs
+const rawCanonical = canonical ?? new URL(Astro.url.pathname, SITE.url).href;
+const normalizedUrlObj = new URL(rawCanonical);
+normalizedUrlObj.search = '';
+normalizedUrlObj.hash = '';
+if (!normalizedUrlObj.pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(normalizedUrlObj.pathname)) {
+  normalizedUrlObj.pathname += '/';
+}
+const canonicalUrl = normalizedUrlObj.href;
+
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE.url).href;
+const allowIndexing = isProductionIndexingEnabled() && !noindex;
+const robotsContent = allowIndexing ? 'index, follow' : 'noindex, nofollow';
+
+const sameAs = Object.values(SITE.socialLinks).filter((url) => url && url.startsWith('https://'));
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  description: SITE.description,
+  url: SITE.url,
+  logo: `${SITE.url}/favicon.svg`,
+  image: `${SITE.url}/og-image.jpg`,
+  email: SITE.email,
+  telephone: SITE.phones[0]?.number,
+  taxID: SITE.gstin,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.address.city,
+    addressRegion: SITE.address.state,
+    addressCountry: SITE.address.countryCode,
+  },
+  areaServed: SITE.areaServed.map((state) => ({
+    '@type': 'State',
+    name: state,
+  })),
+  contactPoint: SITE.phones.map((phone) => ({
+    '@type': 'ContactPoint',
+    telephone: phone.number,
+    contactType: 'sales',
+    areaServed: 'IN',
+    availableLanguage: ['English', 'Hindi', 'Marathi'],
+  })),
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  ...(sameAs.length > 0 ? { sameAs } : {}),
+};
+
+const allSchemas = [...(schema ? [schema] : []), ...schemas];
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#14261C" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    {allowIndexing && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={SITE.name} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <!-- Progressive enhancement: keep reveal content visible when JS is disabled -->
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+
+    <!-- JSON-LD: Organization & LocalBusiness -->
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {allSchemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-cream text-dark">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-primary-900 focus:font-semibold focus:rounded focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+    <Header />
+    <main id="main-content" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton />
+
+    <script>
+      // Scroll-reveal (progressive enhancement; fails safe on no IntersectionObserver)
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

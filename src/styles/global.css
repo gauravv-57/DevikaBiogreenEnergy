@@ -1,0 +1,140 @@
+/* src/styles/global.css */
+@import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/playfair-display/latin-600.css';
+@import '@fontsource/playfair-display/latin-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --color-primary: #14261c;
+    --color-accent: #c9973f;
+    --color-cream: #faf3e8;
+    --color-rust: #a8442a;
+    --color-dark: #1a1a1a;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--color-dark);
+    background-color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    line-height: 1.2;
+  }
+
+  a {
+    transition: color 0.2s ease;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ── Components ─────────────────────────────────────────── */
+@layer components {
+  .gold-rule {
+    @apply w-12 h-0.5 bg-accent;
+  }
+
+  .section-label {
+    @apply text-xs tracking-[0.2em] uppercase font-semibold text-accent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-accent text-primary-900 font-semibold rounded
+           hover:bg-accent-dark transition-all duration-200 shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border-2 border-accent text-accent font-semibold rounded
+           hover:bg-accent hover:text-primary-900 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 text-primary-900 font-medium rounded
+           hover:bg-primary-50 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-cream border border-cream-dark rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .card-green {
+    @apply bg-primary-900 text-cream border border-primary-800 rounded-lg p-6 shadow;
+  }
+
+  .prose-dbe {
+    @apply prose prose-stone max-w-none;
+  }
+  .prose-dbe h2 {
+    @apply font-serif text-primary-900;
+  }
+  .prose-dbe h3 {
+    @apply font-serif text-primary-800;
+  }
+  .prose-dbe a {
+    @apply text-accent hover:text-accent-dark;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Utilities ──────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,129 @@
+---
+// src/pages/services/spares.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Genuine Boiler & TFH Spares Supply',
+  description:
+    'OEM-sourced genuine spares for boilers and thermic fluid heaters including grate bars, refractory, gaskets, valves and economiser coils.',
+  provider: { '@id': `${SITE.url}/#organization` },
+  areaServed: SITE.areaServed.map((name) => ({ '@type': 'State', name })),
+  serviceType: 'Industrial Boiler Spares Supply',
+  url: `${SITE.url}/services/spares/`,
+};
+---
+
+<BaseLayout
+  title="Genuine Boiler & TFH Spares"
+  description="OEM-sourced genuine spares for boilers and thermic fluid heaters — grate bars, refractory, seals, valves, economiser coils. Jalgaon, Maharashtra."
+  schema={serviceSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="spares-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[{ label: 'Services', href: '/services' }, { label: 'Genuine Spares' }]}
+      />
+      <div class="gold-rule mb-6"></div>
+      <h1 id="spares-heading" class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4">
+        Genuine Spares
+      </h1>
+      <p class="text-cream/60 text-lg">OEM-sourced parts for boilers and thermic fluid heaters</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+          Why Genuine Spares Matter
+        </h2>
+        <p class="text-dark/70 text-sm leading-relaxed">
+          Counterfeit or underspecified boiler spares are a safety and efficiency risk. Wrong grate
+          bar material distorts under operating temperature; substandard gaskets allow steam
+          leakage; incorrect refractory formulation spalls under thermal cycling. We verify
+          compatibility and source from approved OEM channels before supply.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+          Common Spares We Supply
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          {
+            [
+              'Grate bars (cast iron, alloy)',
+              'Refractory bricks and castables',
+              'Door rope gaskets and seals',
+              'Safety valves (IBR certified)',
+              'Pressure and temperature gauges',
+              'Water gauge fittings and glass sets',
+              'Feed water pump spares',
+              'Economiser coil sections',
+              'Steam trap internals',
+              'Blow-down valves',
+              'Circulation pump mechanical seals',
+              'Inspection access covers',
+            ].map((item) => (
+              <div class="flex items-center gap-2 text-sm text-dark/70">
+                <svg
+                  class="w-4 h-4 text-accent flex-shrink-0"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                {item}
+              </div>
+            ))
+          }
+        </div>
+        <p class="text-xs text-dark/65 mt-4">
+          List is indicative. Enquire for specific part numbers or drawings.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">How to Enquire</h2>
+        <p class="text-dark/70 text-sm mb-3">To ensure we supply the right part, please provide:</p>
+        <ul class="space-y-1 text-sm text-dark/70">
+          {
+            [
+              'Boiler make and model',
+              'Part name or description',
+              'Drawing or part number if available',
+              'Required quantity',
+            ].map((i) => (
+              <li class="flex gap-2">
+                <span class="text-accent">→</span>
+                {i}
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href="/contact?product=spares"
+          class="mt-5 btn-primary text-sm inline-flex"
+          id="spares-enquire-cta">Enquire for Spares</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Need a Part Urgently?"
+    subheading="Call or WhatsApp us with your boiler make and part details."
+    primaryLabel="Contact Us"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

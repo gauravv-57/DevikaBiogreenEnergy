@@ -1,0 +1,113 @@
+﻿---
+// src/components/sections/FAQAccordion.astro
+import { FAQS } from '../../data/faqs';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<section class="py-20 bg-cream-dark" aria-labelledby="faq-heading">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <p class="section-label mb-3">FAQ</p>
+      <div class="gold-rule mx-auto mb-4"></div>
+      <h2 id="faq-heading" class="text-3xl sm:text-4xl font-serif font-bold text-primary-900">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <dl class="space-y-3 reveal">
+      {
+        FAQS.map((faq, i) => (
+          <div class="card border-l-4 border-l-accent/40 hover:border-l-accent transition-colors duration-200">
+            <dt>
+              <button
+                type="button"
+                class="w-full flex justify-between items-start gap-4 text-left font-semibold text-primary-900 faq-trigger"
+                aria-expanded="false"
+                aria-controls={`faq-answer-${i}`}
+                id={`faq-btn-${i}`}
+              >
+                <span>{faq.question}</span>
+                <svg
+                  class="w-5 h-5 text-accent flex-shrink-0 mt-0.5 faq-icon transition-transform duration-200"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+            </dt>
+            <dd
+              id={`faq-answer-${i}`}
+              class="faq-answer overflow-hidden max-h-0 transition-all duration-300"
+              role="region"
+              aria-labelledby={`faq-btn-${i}`}
+              hidden
+            >
+              <p class="pt-3 text-dark/70 text-sm leading-relaxed">{faq.answer}</p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>('.faq-trigger');
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const answerId = btn.getAttribute('aria-controls');
+      const answer = answerId ? document.getElementById(answerId) : null;
+      const icon = btn.querySelector<SVGElement>('.faq-icon');
+
+      // Close all others
+      triggers.forEach((other) => {
+        if (other !== btn) {
+          other.setAttribute('aria-expanded', 'false');
+          const otherId = other.getAttribute('aria-controls');
+          const otherAnswer = otherId ? document.getElementById(otherId) : null;
+          if (otherAnswer) {
+            otherAnswer.style.maxHeight = '0';
+            otherAnswer.hidden = true;
+          }
+          other.querySelector<SVGElement>('.faq-icon')?.classList.remove('rotate-180');
+        }
+      });
+
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if (answer) {
+        if (!expanded) {
+          answer.hidden = false;
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          icon?.classList.add('rotate-180');
+        } else {
+          answer.style.maxHeight = '0';
+          setTimeout(() => {
+            answer.hidden = true;
+          }, 300);
+          icon?.classList.remove('rotate-180');
+        }
+      }
+    });
+  });
+</script>

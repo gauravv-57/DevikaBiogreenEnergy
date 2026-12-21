@@ -1,0 +1,144 @@
+---
+// src/pages/services/om-contracts.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Boiler & TFH O&M Contracts',
+  description:
+    'Annual operation and maintenance contracts for industrial boilers and thermic fluid heaters covering scheduled inspections, cleaning, refractory and combustion optimisation.',
+  provider: { '@id': `${SITE.url}/#organization` },
+  areaServed: SITE.areaServed.map((name) => ({ '@type': 'State', name })),
+  serviceType: 'Boiler Operation and Maintenance',
+  url: `${SITE.url}/services/om-contracts/`,
+};
+---
+
+<BaseLayout
+  title="O&M Contracts for Boilers & TFH"
+  description="Annual operation and maintenance contracts for boilers and thermic fluid heaters from Devika Biogreen Energy. Certified energy auditor on team."
+  schema={serviceSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="om-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ label: 'Services', href: '/services' }, { label: 'O&M Contracts' }]} />
+      <div class="gold-rule mb-6"></div>
+      <h1 id="om-heading" class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4">
+        O&M Contracts
+      </h1>
+      <p class="text-cream/60 text-lg">Annual maintenance · Genuine spares · Energy audits</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+          What's covered in an O&M contract?
+        </h2>
+        <p class="text-dark/70 text-sm leading-relaxed mb-4">
+          An O&M (Operation &amp; Maintenance) contract from Devika Biogreen Energy covers scheduled
+          preventive maintenance, emergency response support, and performance monitoring for your
+          boiler or thermic fluid heater installation.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          {
+            [
+              {
+                title: 'Scheduled inspections',
+                desc: 'Quarterly or six-monthly internal and external inspections per IBR requirements.',
+              },
+              {
+                title: 'Tube and grate cleaning',
+                desc: 'Planned outage cleaning of fire-side and water-side deposits.',
+              },
+              {
+                title: 'Refractory inspection',
+                desc: 'Assessment and repair of furnace and flue refractory lining.',
+              },
+              {
+                title: 'Combustion optimisation',
+                desc: 'Air-fuel ratio checks, flue gas analysis, draft balancing.',
+              },
+              {
+                title: 'Safety valve testing',
+                desc: 'Statutory testing and certification support.',
+              },
+              {
+                title: 'Performance report',
+                desc: 'Thermal efficiency summary and recommendations after each visit.',
+              },
+            ].map((item) => (
+              <div class="flex gap-3">
+                <svg
+                  class="w-5 h-5 text-accent flex-shrink-0 mt-0.5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                <div>
+                  <h3 class="font-semibold text-primary-900 text-sm mb-0.5">{item.title}</h3>
+                  <p class="text-dark/60 text-xs">{item.desc}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">Energy Audits</h2>
+        <p class="text-dark/70 text-sm leading-relaxed">
+          Our energy audits are conducted by <strong>Subhash Jadhav</strong>, a government-certified
+          Energy Auditor and Boiler Operation Engineer (BOE). The audit covers:
+        </p>
+        <ul class="mt-3 space-y-1.5 text-sm text-dark/70">
+          {
+            [
+              'Flue gas analysis and exit temperature measurement',
+              'Boiler thermal efficiency calculation (direct and indirect method)',
+              'Steam trap survey and condensate recovery assessment',
+              'Blow-down heat loss estimation',
+              'Insulation and radiation loss walkthrough',
+              'Recommendations report with payback calculations',
+            ].map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="text-accent">→</span> {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="card-green reveal">
+        <h2 class="text-xl font-serif font-semibold text-cream mb-2">Genuine Spares</h2>
+        <p class="text-cream/70 text-sm leading-relaxed">
+          We source spares from approved OEM channels. Common items in stock or on short lead time:
+          grate bars, refractory bricks and castables, door gaskets and seals, safety valves,
+          pressure gauges, water gauge fittings, economiser coil sections, and circulation pump
+          spares.
+        </p>
+        <a href="/services/spares" class="mt-4 btn-primary text-sm inline-flex" id="om-spares-link"
+          >View Spares →</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Ready to Discuss an O&M Contract?"
+    subheading="Contact our engineer to scope a contract for your installation."
+    primaryLabel="Get in Touch"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

@@ -1,0 +1,184 @@
+---
+// src/pages/services/carbon-credits.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Biomass Carbon Credit Management',
+  description:
+    'End-to-end carbon credit project support for industrial plants switching from fossil fuel to sustainable biomass under Verra VCS, Gold Standard or ICCM.',
+  provider: { '@id': `${SITE.url}/#organization` },
+  areaServed: SITE.areaServed.map((name) => ({ '@type': 'State', name })),
+  serviceType: 'Carbon Credit Advisory',
+  url: `${SITE.url}/services/carbon-credits/`,
+};
+---
+
+<BaseLayout
+  title="Biomass Carbon Credits"
+  description="Carbon credit support for plants switching from fossil fuel to biomass: feasibility, baseline, monitoring and registration under Verra, Gold Standard or ICCM."
+  schema={serviceSchema}
+>
+  <section class="bg-primary py-16" aria-labelledby="carbon-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[{ label: 'Services', href: '/services' }, { label: 'Carbon Credits' }]}
+      />
+      <div class="gold-rule mb-6"></div>
+      <h1 id="carbon-heading" class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4">
+        Carbon Credits
+      </h1>
+      <p class="text-cream/60 text-lg">Turn your biomass switch into verified carbon revenue</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+          What is a carbon credit?
+        </h2>
+        <p class="text-dark/70 text-sm leading-relaxed">
+          A carbon credit represents one tonne of CO₂ equivalent (tCO₂e) avoided or removed from the
+          atmosphere. When an industrial plant switches from a fossil fuel (coal, furnace oil, LDO)
+          to certified sustainable biomass, it reduces its emission baseline. That reduction can be
+          quantified, verified by an independent third party and registered as tradeable carbon
+          credits.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-5">
+          The Process — Step by Step
+        </h2>
+        <ol class="space-y-5">
+          {
+            [
+              {
+                step: '01. Feasibility Study',
+                desc: 'We review your boiler capacity, current fuel type and switching plan to determine if a project is viable under applicable registry standards. No commitment required at this stage.',
+              },
+              {
+                step: '02. Baseline Establishment',
+                desc: 'We document your pre-switching fuel consumption and emission factors using the methodology approved by the relevant standard (Verra VCS, Gold Standard, or Indian Carbon Credit Mechanism).',
+              },
+              {
+                step: '03. Project Monitoring',
+                desc: 'Post-switch, we install monitoring protocols to track biomass consumption, fuel sourcing chain and equipment performance per the methodology requirements.',
+              },
+              {
+                step: '04. Verification',
+                desc: 'An independent Designated Operational Entity (DOE) or Validation/Verification Body (VVB) audits your monitoring data. We prepare the documentation package.',
+              },
+              {
+                step: '05. Registration & Credit Issuance',
+                desc: 'Credits are registered on the chosen registry (Verra, Gold Standard, or ICCM) and issued to your account for sale or retirement.',
+              },
+              {
+                step: '06. Credit Sale',
+                desc: 'Credits are sold on the voluntary or compliance market. We can introduce you to buyers or brokers, but we do not guarantee a price — market rates fluctuate.',
+              },
+            ].map((item) => (
+              <li class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-primary border-2 border-accent flex items-center justify-center flex-shrink-0">
+                  <span class="text-accent text-xs font-bold">{item.step.substring(0, 2)}</span>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-primary-900 mb-1 text-sm">{item.step}</h3>
+                  <p class="text-dark/60 text-sm leading-relaxed">{item.desc}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">Applicable Standards</h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          {
+            [
+              {
+                name: 'Verra VCS',
+                desc: 'Global voluntary standard. Most widely accepted for industrial fuel switching projects.',
+              },
+              {
+                name: 'Gold Standard',
+                desc: 'Higher social and environmental co-benefit requirements. Commands a premium in voluntary markets.',
+              },
+              {
+                name: 'ICCM (India)',
+                desc: 'Indian Carbon Credit Mechanism — domestic framework. Rules evolving as of 2024–25. We monitor developments.',
+              },
+            ].map((s) => (
+              <div class="bg-cream-dark rounded p-4">
+                <h3 class="font-semibold text-primary-900 text-sm mb-1">{s.name}</h3>
+                <p class="text-dark/60 text-xs leading-relaxed">{s.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="card bg-amber-50 border-amber-200 reveal">
+        <h2 class="text-lg font-serif font-semibold text-amber-900 mb-2">
+          ⚠️ Important Disclaimer
+        </h2>
+        <p class="text-amber-800 text-sm leading-relaxed">
+          We do not guarantee credit volumes, revenue amounts or registry approval timelines. Carbon
+          credit eligibility depends on your specific project design, registry rules (which change
+          periodically), fuel sourcing chain and independent auditor assessment. We conduct a
+          no-obligation feasibility study first so you can make an informed decision.
+        </p>
+        <p class="text-amber-800 text-sm leading-relaxed mt-2">
+          Have all wording and commitments reviewed against current Verra, Gold Standard and ICCM
+          requirements before signing any agreement.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h2 class="text-xl font-serif font-semibold text-primary-900 mb-3">
+          Who is likely eligible?
+        </h2>
+        <ul class="space-y-2 text-sm text-dark/70">
+          {
+            [
+              'Plants currently burning coal, furnace oil or LDO switching to biomass',
+              'Boiler capacity typically above 1 TPH steam (smaller projects may not be economically viable)',
+              'Biomass sourced from certified sustainable supply chains',
+              'Willing to implement monitoring protocols and third-party audits',
+            ].map((item) => (
+              <li class="flex items-start gap-2">
+                <svg
+                  class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Find Out If Your Plant Qualifies"
+    subheading="We run a free feasibility review — no commitment required."
+    primaryLabel="Request Feasibility Review"
+    primaryHref="/contact?product=carbon-credits"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

@@ -1,0 +1,115 @@
+---
+// src/pages/blog/index.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+
+const posts = [
+  {
+    slug: 'why-clinkers-form-on-chain-grates',
+    title: 'Why Clinkers Form on Chain Grates — and How to Prevent Them',
+    excerpt:
+      'Clinker formation is the most common complaint from chain grate boiler operators switching to biomass. We explain the mechanism and the practical fixes.',
+    date: '2025-01-10',
+    readTime: '6 min',
+    category: 'Combustion Engineering',
+  },
+  {
+    slug: 'pellets-vs-briquettes',
+    title: 'Pellets vs Briquettes: Which Suits Your Boiler?',
+    excerpt:
+      'Both are biomass, but they behave very differently in a furnace. The right choice depends on your grate design, feeding system and steam demand.',
+    date: '2025-02-14',
+    readTime: '8 min',
+    category: 'Fuel Selection',
+  },
+  {
+    slug: 'how-biomass-switching-earns-carbon-credits',
+    title: 'How Switching to Biomass Can Earn Carbon Credits',
+    excerpt:
+      'An industrial plant that switches from coal to certified biomass can generate tradeable carbon credits. Here is how the process works — and what the caveats are.',
+    date: '2025-03-20',
+    readTime: '7 min',
+    category: 'Carbon Credits',
+  },
+];
+---
+
+<BaseLayout
+  title="Blog & Technical Resources"
+  description="Technical articles on biomass combustion, boiler efficiency, fuel selection and carbon credits from the team at Devika Biogreen Energy."
+>
+  <section class="bg-primary py-20" aria-labelledby="blog-heading">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="flex justify-center"><Breadcrumbs items={[{ label: 'Blog' }]} /></div>
+      <p class="section-label mb-3">Knowledge Centre</p>
+      <div class="gold-rule mx-auto mb-6"></div>
+      <h1 id="blog-heading" class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-4">
+        Blog & Technical Resources
+      </h1>
+      <p class="text-cream/60 text-lg max-w-xl mx-auto">
+        Practical insights from engineers who have worked in boiler rooms across Maharashtra. No
+        theory without field experience.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-6">
+        {
+          posts.map((post, i) => (
+            <a
+              href={`/blog/${post.slug}`}
+              class="card group flex flex-col sm:flex-row gap-5 hover:border-accent/50 hover:-translate-y-0.5 transition-all duration-300 reveal"
+              style={`animation-delay:${i * 0.1}s`}
+            >
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="section-label text-xs">{post.category}</span>
+                  <span class="text-dark/40" aria-hidden="true">
+                    ·
+                  </span>
+                  <span class="text-xs text-dark/65">{post.readTime} read</span>
+                </div>
+                <h2 class="text-xl font-serif font-semibold text-primary-900 mb-2 group-hover:text-primary-700 transition-colors">
+                  {post.title}
+                </h2>
+                <p class="text-dark/70 text-sm leading-relaxed">{post.excerpt}</p>
+                <div class="mt-3 flex items-center gap-1 text-accent text-sm font-semibold">
+                  Read article
+                  <svg
+                    class="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M1 8a.5.5 0 01.5-.5h11.793l-3.147-3.146a.5.5 0 01.708-.708l4 4a.5.5 0 010 .708l-4 4a.5.5 0 01-.708-.708L13.293 8.5H1.5A.5.5 0 011 8z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="text-xs text-dark/65 sm:text-right whitespace-nowrap self-start sm:self-center">
+                {new Date(post.date).toLocaleDateString('en-IN', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Want Advice Specific to Your Plant?"
+    subheading="Our engineer is happy to discuss your particular boiler or fuel challenge."
+    primaryLabel="Book a Conversation"
+    secondaryLabel="WhatsApp Us"
+  />
+</BaseLayout>

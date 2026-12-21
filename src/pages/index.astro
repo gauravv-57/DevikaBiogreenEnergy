@@ -1,0 +1,41 @@
+---
+// src/pages/index.astro – Home page
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import StatsStrip from '../components/sections/StatsStrip.astro';
+import ServicesGrid from '../components/sections/ServicesGrid.astro';
+import ComparisonTable from '../components/sections/ComparisonTable.astro';
+import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import IndustriesStrip from '../components/sections/IndustriesStrip.astro';
+import FAQAccordion from '../components/sections/FAQAccordion.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import { SITE } from '../data/site';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: 'en-IN',
+  publisher: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+---
+
+<BaseLayout
+  title="Devika Biogreen Energy | Engineered Biomass Fuel"
+  description="Biomass pellets, briquettes, fuel additives, carbon credits and boiler O&M services in Jalgaon, Maharashtra. 20+ years of boiler-room expertise."
+  schema={websiteSchema}
+>
+  <Hero />
+  <StatsStrip />
+  <ServicesGrid />
+  <ComparisonTable />
+  <ProcessSteps />
+  <IndustriesStrip />
+  <FAQAccordion />
+  <CTABand />
+</BaseLayout>
