@@ -1,0 +1,300 @@
+---
+// src/components/sections/ThermoViqProductPage.astro
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABand from './CTABand.astro';
+import Breadcrumbs from '../ui/Breadcrumbs.astro';
+import { SITE, getWhatsAppUrl } from '../../data/site';
+import { THERMOVIQ_PRODUCTS, type ThermoViqProduct } from '../../data/thermoviq';
+
+interface Props {
+  product: ThermoViqProduct;
+}
+
+const { product } = Astro.props;
+const siblings = THERMOVIQ_PRODUCTS.filter((p) => p.slug !== product.slug);
+const heroWebp = await getImage({ src: product.image, format: 'webp', width: 1200 });
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  alternateName: product.shortLabel,
+  description: product.quickAnswer,
+  brand: { '@type': 'Brand', name: 'ThermoViq' },
+  seller: { '@id': `${SITE.url}/#organization` },
+  manufacturer: { '@id': `${SITE.url}/#organization` },
+  image: new URL(heroWebp.src, SITE.url).href,
+  category: 'Industrial Combustion Fuel Additive',
+  url: `${SITE.url}/products/${product.slug}/`,
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Pack Size', value: product.netWeight },
+    { '@type': 'PropertyValue', name: 'Typical Dosage', value: product.dosage },
+    { '@type': 'PropertyValue', name: 'Target Fuel', value: product.targetFuel },
+    { '@type': 'PropertyValue', name: 'Suitable Equipment', value: product.equipment },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: product.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={product.seoTitle}
+  description={product.seoDescription}
+  ogImage={heroWebp.src}
+  ogImageAlt={product.alt}
+  schemas={[productSchema, faqSchema]}
+>
+  <section class="bg-primary py-16" aria-labelledby="thermoviq-product-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Products', href: '/products' },
+          { label: 'Fuel Additives', href: '/products/additives' },
+          { label: product.name },
+        ]}
+      />
+      <div class="gold-rule mb-6"></div>
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <span
+          class={`px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wide ${product.badgeClass}`}
+        >
+          {product.badge}
+        </span>
+        <span class="section-label">ThermoViq Series</span>
+      </div>
+      <h1
+        id="thermoviq-product-heading"
+        class="text-4xl sm:text-5xl font-serif font-bold text-cream mb-3"
+      >
+        {product.name}
+      </h1>
+      <p class="text-cream/80 text-lg max-w-2xl">{product.subtitle}</p>
+    </div>
+  </section>
+
+  <section class="py-14 bg-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <!-- Optimized Product Banner -->
+      <div class="bg-white border border-cream-dark rounded-2xl overflow-hidden shadow-md">
+        <div class="aspect-[16/9] overflow-hidden bg-white">
+          <Image
+            src={product.image}
+            alt={product.alt}
+            widths={[640, 1024, 1600]}
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div class="h-0.5 bg-gradient-to-r from-accent/15 via-accent to-accent/15"></div>
+        <div class="p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-wrap gap-4 text-sm text-dark/75">
+            <span>Pack size: <strong class="text-primary-900">{product.netWeight}</strong></span>
+            <span>Typical dose: <strong class="text-primary-900">{product.dosage}</strong></span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href={getWhatsAppUrl(product.waMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-cream text-sm font-semibold hover:bg-primary-800 transition-colors"
+            >
+              Enquire on WhatsApp
+            </a>
+            <a
+              href="/contact?product=additives"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border-2 border-accent text-primary-900 text-sm font-semibold hover:bg-accent transition-colors"
+            >
+              Request Trial
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Answer Summary (AEO / GEO friendly) -->
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="card">
+            <h2 class="text-2xl font-serif font-semibold text-primary-900 mb-3">
+              What is {product.name}?
+            </h2>
+            <p class="text-dark/80 text-[0.95rem] leading-relaxed">{product.quickAnswer}</p>
+            <ul class="mt-4 space-y-2 text-sm text-dark/75">
+              {
+                product.details.map((detail) => (
+                  <li class="flex items-start gap-2">
+                    <svg
+                      class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    {detail}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <!-- Structured Key Facts Table -->
+          <div class="card">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+              Quick Specifications &amp; Facts
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm" role="table">
+                <tbody>
+                  {
+                    [
+                      ['Product Name', product.name],
+                      ['Brand / Series', 'ThermoViq (by Devika Biogreen Energy)'],
+                      ['Category', 'Thermoactive combustion fuel catalyst'],
+                      ['Pack Size', product.netWeight],
+                      ['Typical Dosage', `${product.dosage} (indicative; assessed per site)`],
+                      ['Target Fuel', product.targetFuel],
+                      ['Suitable Equipment', product.equipment],
+                      ['Target Problems', product.targetIssues.join(', ')],
+                      [
+                        'Supplier Location',
+                        `${SITE.address.city}, ${SITE.address.state}, ${SITE.address.country}`,
+                      ],
+                      ['Service Region', SITE.areaServed.join(', ')],
+                    ].map(([label, value], i) => (
+                      <tr class={i % 2 === 0 ? 'bg-cream-dark' : 'bg-cream'}>
+                        <th
+                          scope="row"
+                          class="text-left px-4 py-2.5 text-dark/85 font-medium border-b border-cream-dark w-2/5"
+                        >
+                          {label}
+                        </th>
+                        <td class="px-4 py-2.5 text-dark/75 border-b border-cream-dark">{value}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-dark/65 mt-3">
+              Note: Additive results vary by fuel chemistry, equipment design and operating
+              conditions. A site assessment and controlled pilot trial are conducted before volume
+              supply.
+            </p>
+          </div>
+
+          <!-- Product FAQs -->
+          <div class="card">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+              Frequently Asked Questions
+            </h2>
+            <dl class="space-y-5">
+              {
+                product.faqs.map((faq) => (
+                  <div class="border-b border-cream-dark pb-4 last:border-0 last:pb-0">
+                    <dt class="font-semibold text-primary-900 text-sm mb-1.5">{faq.question}</dt>
+                    <dd class="text-dark/75 text-sm leading-relaxed">{faq.answer}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="space-y-5">
+          <div class="card-green">
+            <h3 class="font-serif font-semibold text-cream mb-3">Request a Pilot Trial</h3>
+            <p class="text-cream/75 text-sm mb-4">
+              Share your fuel type, boiler or kiln capacity and current issue. Our engineer will
+              assess suitability before supply.
+            </p>
+            <a href="/contact?product=additives" class="btn-primary w-full justify-center text-sm">
+              Book Site Assessment
+            </a>
+          </div>
+
+          <div class="card">
+            <h3 class="font-semibold text-primary-900 mb-3 text-sm">Other ThermoViq Variants</h3>
+            <ul class="space-y-2.5">
+              {
+                siblings.map((s) => (
+                  <li>
+                    <a
+                      href={`/products/${s.slug}/`}
+                      class="text-sm text-accent hover:text-accent-dark font-medium"
+                    >
+                      → {s.name}
+                    </a>
+                    <p class="text-xs text-dark/65">
+                      {s.badge} · Pack: {s.netWeight}
+                    </p>
+                  </li>
+                ))
+              }
+              <li class="pt-1 border-t border-cream-dark">
+                <a
+                  href="/products/additives/"
+                  class="text-sm text-primary-900 hover:text-accent font-medium"
+                >
+                  ← View Full ThermoViq Range
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="font-semibold text-primary-900 mb-3 text-sm">Related Resources</h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="/products/pellets/" class="text-accent hover:text-accent-dark">
+                  → Biomass Pellets (6 mm &amp; 8 mm)
+                </a>
+              </li>
+              <li>
+                <a href="/products/briquettes/" class="text-accent hover:text-accent-dark">
+                  → Biomass Briquettes (90 mm)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/blog/why-clinkers-form-on-chain-grates/"
+                  class="text-accent hover:text-accent-dark"
+                >
+                  → Why Clinkers Form on Chain Grates
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    heading={`Interested in ${product.name}?`}
+    subheading="Request a site review and pilot trial from Devika Biogreen Energy."
+    primaryLabel="Request Assessment"
+    primaryHref="/contact?product=additives"
+    secondaryLabel="WhatsApp Us"
+    secondaryHref={getWhatsAppUrl(product.waMessage)}
+  />
+</BaseLayout>

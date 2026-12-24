@@ -246,6 +246,7 @@ const web3Key = (import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '').trim();
   }
 
   let isSubmitting = false;
+  const formLoadedAt = Date.now();
 
   function showError(message?: string) {
     if (message && errorText) {
@@ -270,8 +271,8 @@ const web3Key = (import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '').trim();
 
     const data = new FormData(form);
 
-    // Client-side honeypot short-circuit
-    if (data.get('botcheck')) {
+    // Client-side honeypot & rapid-bot timing short-circuit (humans take >3s to fill an enquiry form)
+    if (data.get('botcheck') || Date.now() - formLoadedAt < 3000) {
       form.reset();
       successDiv?.classList.remove('hidden');
       return;

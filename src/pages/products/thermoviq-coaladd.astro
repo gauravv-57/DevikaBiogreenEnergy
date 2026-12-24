@@ -1,0 +1,9 @@
+---
+// src/pages/products/thermoviq-coaladd.astro
+import ThermoViqProductPage from '../../components/sections/ThermoViqProductPage.astro';
+import { getThermoViqBySlug } from '../../data/thermoviq';
+
+const product = getThermoViqBySlug('thermoviq-coaladd');
+---
+
+<ThermoViqProductPage product={product} />

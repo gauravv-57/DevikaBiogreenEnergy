@@ -26,12 +26,39 @@ const productSchema = {
     { '@type': 'PropertyValue', name: 'Moisture target', value: '≤12% (verify per batch)' },
   ],
 };
+const briquetteFaqs = [
+  {
+    question: 'What size biomass briquettes does Devika Biogreen Energy supply?',
+    answer:
+      'We supply 90 mm (±2 mm) diameter compressed biomass briquettes of variable length (natural break) from Jalgaon, Maharashtra.',
+  },
+  {
+    question: 'What is the indicative GCV and moisture target for 90 mm briquettes?',
+    answer:
+      'The indicative as-received GCV is 4000 kcal/kg with a moisture target of ≤12%. Actual values depend on feedstock batch and are verified via a batch lab certificate.',
+  },
+  {
+    question: 'Which boilers and heaters are suitable for biomass briquettes?',
+    answer:
+      '90 mm briquettes are suited to fixed grate, stepped grate and chain/travelling grate boilers, hand-fed or gravity-fed systems, and thermic fluid heaters with manual feed doors.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: briquetteFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
 ---
 
 <BaseLayout
   title="Biomass Briquettes (90 mm)"
   description="Dense 90 mm biomass briquettes for fixed grate and chain grate boilers. Controlled moisture and batch lab certificates. Jalgaon, Maharashtra."
-  schema={productSchema}
+  schemas={[productSchema, faqSchema]}
 >
   <section class="bg-primary py-16" aria-labelledby="briquettes-heading">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -150,6 +177,22 @@ const productSchema = {
               agro-processing and manually fired industrial boilers across Maharashtra, Gujarat and
               Madhya Pradesh.
             </p>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+              Frequently Asked Questions
+            </h2>
+            <dl class="space-y-5">
+              {
+                briquetteFaqs.map((faq) => (
+                  <div class="border-b border-cream-dark pb-4 last:border-0 last:pb-0">
+                    <dt class="font-semibold text-primary-900 text-sm mb-1.5">{faq.question}</dt>
+                    <dd class="text-dark/75 text-sm leading-relaxed">{faq.answer}</dd>
+                  </div>
+                ))
+              }
+            </dl>
           </div>
         </div>
 

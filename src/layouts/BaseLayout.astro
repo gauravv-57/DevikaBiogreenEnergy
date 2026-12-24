@@ -61,7 +61,98 @@ const orgSchema = {
   image: `${SITE.url}/og-image.jpg`,
   email: SITE.email,
   telephone: SITE.phones[0]?.number,
+  foundingDate: String(SITE.established),
   taxID: SITE.gstin,
+  knowsAbout: [
+    'Biomass Pellets (6 mm & 8 mm)',
+    'Biomass Briquettes (90 mm)',
+    'Industrial Fuel Additives',
+    'ThermoViq BiomassAdd',
+    'ThermoViq CoalAdd',
+    'ThermoViq BrickAdd',
+    'Boiler Operation and Maintenance',
+    'Industrial Boiler Energy Audit',
+    'Biomass Carbon Credits',
+    'Combustion Engineering',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Engineered Biomass Fuels, Additives & Boiler Services',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Biomass Pellets (6 mm & 8 mm)',
+          url: `${SITE.url}/products/pellets/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'Biomass Briquettes (90 mm)',
+          url: `${SITE.url}/products/briquettes/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'ThermoViq BiomassAdd',
+          url: `${SITE.url}/products/thermoviq-biomassadd/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'ThermoViq CoalAdd',
+          url: `${SITE.url}/products/thermoviq-coaladd/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'ThermoViq BrickAdd',
+          url: `${SITE.url}/products/thermoviq-brickadd/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Boiler O&M Contracts',
+          url: `${SITE.url}/services/om-contracts/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Genuine Boiler Spares',
+          url: `${SITE.url}/services/spares/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Industrial Energy Audits',
+          url: `${SITE.url}/services/energy-audit/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Biomass Carbon Credits',
+          url: `${SITE.url}/services/carbon-credits/`,
+        },
+      },
+    ],
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: SITE.address.city,
@@ -126,9 +217,10 @@ const allSchemas = [...(schema ? [schema] : []), ...schemas];
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <!-- Favicons -->
+    <!-- Favicons & AI Discovery -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
 
     <!-- Progressive enhancement: keep reveal content visible when JS is disabled -->
     <noscript>

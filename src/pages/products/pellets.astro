@@ -27,12 +27,39 @@ const productSchema = {
     { '@type': 'PropertyValue', name: 'Moisture target', value: '≤12% (verify per batch)' },
   ],
 };
+const pelletFaqs = [
+  {
+    question: 'What sizes of biomass pellets does Devika Biogreen Energy supply?',
+    answer:
+      'We supply 6 mm (±0.5 mm) and 8 mm (±0.5 mm) diameter biomass pellets with a typical length of 10–30 mm, supplied from Jalgaon, Maharashtra.',
+  },
+  {
+    question: 'What is the indicative GCV and moisture target for biomass pellets?',
+    answer:
+      'The indicative as-received GCV is 3800 kcal/kg with a moisture target of ≤12%. Because values vary by feedstock batch, a lab test certificate is provided with each consignment.',
+  },
+  {
+    question: 'Which boilers work best with biomass pellets?',
+    answer:
+      'Biomass pellets suit stoker-fired boilers (underfeed and overfeed), pellet burner systems, automatic auger-fed systems and compatible chain grate boilers.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: pelletFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
 ---
 
 <BaseLayout
   title="Biomass Pellets (6 mm & 8 mm)"
   description="6 mm & 8 mm biomass pellets for stoker-fired and pellet burner boilers. Controlled moisture, batch lab certificates. Supplied from Jalgaon, Maharashtra."
-  schema={productSchema}
+  schemas={[productSchema, faqSchema]}
 >
   <section class="bg-primary py-16" aria-labelledby="pellets-heading">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -172,6 +199,22 @@ const productSchema = {
               Available in 25 kg PP woven bags, 500 kg jumbo bags, or loose bulk — enquire for
               current availability and minimum order quantity.
             </p>
+          </div>
+
+          <div class="card reveal">
+            <h2 class="text-xl font-serif font-semibold text-primary-900 mb-4">
+              Frequently Asked Questions
+            </h2>
+            <dl class="space-y-5">
+              {
+                pelletFaqs.map((faq) => (
+                  <div class="border-b border-cream-dark pb-4 last:border-0 last:pb-0">
+                    <dt class="font-semibold text-primary-900 text-sm mb-1.5">{faq.question}</dt>
+                    <dd class="text-dark/75 text-sm leading-relaxed">{faq.answer}</dd>
+                  </div>
+                ))
+              }
+            </dl>
           </div>
         </div>
 
